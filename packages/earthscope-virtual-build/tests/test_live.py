@@ -68,3 +68,42 @@ def test_wrong_etag_is_refused(resolved, tmp_path):
     trace = open_lazy_datatree(repo.readonly_session("main").store)["IU/ANMO/00.LHZ"]["trace"]
     with pytest.raises(Exception, match="checksum"):
         trace.values
+
+
+# ---------------------------------------------------------------------------
+# whole channel-days against the archive
+# ---------------------------------------------------------------------------
+
+WHOLE_DAY_CHANNELS = [
+    "FDSN:IU_ANMO_00_V_H_Z",  # 0.1 Hz
+    "FDSN:IU_ANMO_00_L_H_Z",  # 1 Hz
+    "FDSN:IU_ANMO_20_L_N_Z",  # 1 Hz accelerometer
+    "FDSN:IU_ANMO_00_B_H_Z",  # 40 Hz, at a sub-sample offset
+    "FDSN:IU_ANMO_10_H_H_Z",  # 100 Hz
+]
+
+
+@pytest.fixture(scope="module")
+def anmo_tree(resolved, tmp_path_factory):
+    repo = local_repository(tmp_path_factory.mktemp("anmo") / "repo", resolved.archive)
+    ingest(repo, resolved)
+    return open_lazy_datatree(repo.readonly_session("main").store)
+
+
+@pytest.mark.parametrize("source_id", WHOLE_DAY_CHANNELS)
+def test_whole_channel_day_matches_the_archive(resolved, anmo_tree, source_id):
+    """Every sample of the day, values and timestamps, against the archive's records decoded one by one."""
+    from earthscope_virtual.conventions import offset_tolerance_ns, timing_irregular
+    from evb_testing import assert_day_matches_source
+
+    seg = next(s for s in resolved.segments if s.source_id == source_id)
+    _, net, sta, loc, band, inst, orient = source_id.replace("FDSN:", "_").split("_")
+    leaf = anmo_tree[f"{net}/{sta}/{loc}.{band}{inst}{orient}"]
+    store, path = resolved.archive.registry().resolve(seg.url)
+    raw = bytes(obs.get_range(store, str(path), start=seg.offset, length=seg.length))
+
+    dt = int(leaf.ds.xindexes["time"].dt_ns)
+    irregular = timing_irregular(seg.entry.start_ns, seg.entry.end_ns, dt)
+    tolerance = dt // 2 if irregular else offset_tolerance_ns(dt)  # clock jitter on a regular day
+    got = assert_day_matches_source(leaf, seg.day, raw, source_id, label_tolerance_ns=tolerance)
+    assert got.samples > 0.9 * 86_400 * 1e9 / dt, got  # essentially a whole day of data

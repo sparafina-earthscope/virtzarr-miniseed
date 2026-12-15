@@ -6,7 +6,7 @@ import re
 import zlib
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import httpx
@@ -270,3 +270,93 @@ def default_traces(station: str, day: date) -> list[Trace]:
 @pytest.fixture
 def local_archive(tmp_path) -> LocalArchive:
     return LocalArchive(tmp_path / "archive")
+
+
+# ---------------------------------------------------------------------------
+# whole-day comparison against the source records
+# ---------------------------------------------------------------------------
+
+NS_PER_DAY = 86_400 * 1_000_000_000
+
+
+@dataclass(frozen=True)
+class DayComparison:
+    """What :func:`assert_day_matches_source` compared for one channel-day."""
+
+    samples: int  # source samples inside the day's chunk
+    slots: int  # distinct slots they land in (fewer than ``samples`` where records overlap)
+    overlapped_slots: int  # slots more than one source sample maps to
+    max_label_error_ns: int  # largest |timestamp label - source sample time|
+
+
+def source_samples(raw: bytes, source_id: str) -> tuple[np.ndarray, np.ndarray, set[float]]:
+    """Every sample of ``source_id`` in ``raw``, decoded record by record: (times ns, values, rates).
+
+    Deliberately not the codec's path (one ``MS3TraceList`` call that merges
+    records): each record is unpacked on its own and its samples timed from
+    its header, so the comparison doesn't share the code under test.
+    """
+    times, values, rates = [], [], set()
+    for record in MS3Record.from_buffer(memoryview(raw), unpack_data=True):
+        if record.sourceid != source_id or record.samplecnt == 0:
+            continue
+        samples = np.array(record.np_datasamples, copy=True)
+        rates.add(float(record.samprate))
+        dt = round(1e9 / record.samprate)
+        times.append(int(record.starttime) + np.arange(samples.size, dtype=np.int64) * dt)
+        values.append(samples)
+    if not times:
+        return np.empty(0, np.int64), np.empty(0), rates
+    return np.concatenate(times), np.concatenate(values), rates
+
+
+def assert_day_matches_source(leaf, day: date, raw: bytes, source_id: str, *,
+                              label_tolerance_ns: int = 0, exact_from_ns: int | None = None) -> DayComparison:
+    """Assert that ``day`` of ``leaf`` (an opened leaf: ``trace`` + lazy ``time``) holds exactly ``raw``'s samples.
+
+    Every source sample must sit in the slot whose timestamp is nearest its
+    own time, no further than ``label_tolerance_ns`` from it (``exact_from_ns``:
+    no error at all from that time on), with its value; slots several samples
+    map to (overlaps) must hold one of them. Every other slot must be a gap
+    (NaN). The day's first and last slot are left out on both sides: which
+    day's chunk holds a sample at midnight (or spill-over from a neighbouring
+    day, which lands there) is a rounding choice.
+    """
+    index = leaf.ds.xindexes["time"]
+    dt = int(index.dt_ns)
+    per_day = NS_PER_DAY // dt
+    first_day = date(1970, 1, 1) + timedelta(days=int(index.t0_ns) // NS_PER_DAY)
+    lo = (day - first_day).days * per_day
+    labels = leaf["time"].isel(time=slice(lo, lo + per_day)).values.astype("datetime64[ns]").astype(np.int64)
+    stored = np.asarray(leaf["trace"].isel(time=slice(lo, lo + per_day)).values, dtype=np.float64)
+    assert labels.size == per_day and np.all(np.diff(labels) > 0), "timestamps must be increasing"
+
+    times, values, rates = source_samples(raw, source_id)
+    assert all(abs(r * dt - 1e9) <= 1e-4 * 1e9 for r in rates), f"source rates {rates} vs array dt {dt} ns"
+    # Nearest slot by timestamp; samples outside the day land on its first or last slot.
+    slot = np.clip(np.searchsorted(labels, times), 1, per_day - 1)
+    slot = np.where(np.abs(labels[slot - 1] - times) <= np.abs(labels[slot] - times), slot - 1, slot)
+    inner = (slot > 0) & (slot < per_day - 1)
+    times, values, slot = times[inner], values[inner], slot[inner]
+    error = np.abs(labels[slot] - times)
+    worst = int(error.max()) if error.size else 0
+    assert worst <= label_tolerance_ns, f"{source_id} {day}: a timestamp is {worst} ns from its sample"
+    if exact_from_ns is not None:
+        late = times >= exact_from_ns
+        assert not error[late].any(), f"{source_id} {day}: timestamps after {exact_from_ns} are not exact"
+
+    order = np.argsort(slot, kind="stable")
+    slot, values = slot[order], values[order]
+    used, first, counts = np.unique(slot, return_index=True, return_counts=True)
+    single = counts == 1
+    np.testing.assert_array_equal(stored[used[single]], values[first[single]],
+                                  err_msg=f"{source_id} {day}: stored values differ from the source")
+    for s, f, c in zip(used[~single], first[~single], counts[~single]):
+        assert stored[s] in set(values[f : f + c].tolist()), f"{source_id} {day}: slot {s} is none of its overlapping samples"
+
+    filled = ~np.isnan(stored)
+    filled[0] = filled[-1] = False  # edge slots: see the docstring
+    extra = np.setdiff1d(np.flatnonzero(filled), used)
+    assert extra.size == 0, f"{source_id} {day}: {extra.size} slots hold data the source doesn't have"
+    return DayComparison(int(times.size), int(used.size), int((~single).sum()), worst)
+
