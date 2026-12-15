@@ -121,6 +121,7 @@ def parse_catalog_items(
                 continue
             network, station, location, channel = sourceid2nslc(sid)
             marks = tuple(sorted(_epoch_ns(m["timestamp"]) for m in item.get("ts_time_byteoffset") or ()))  # type: ignore[type-var]
+            tears, ordered = item.get("discontinuity_count"), item.get("time_ordered_records")
             entry = ManifestEntry(
                 source_id=sid,
                 network=network,
@@ -136,6 +137,8 @@ def parse_catalog_items(
                 start_ns=start,
                 end_ns=end,
                 marks=marks,  # type: ignore[arg-type]
+                discontinuities=None if tears is None else int(tears),
+                time_ordered=None if ordered is None else bool(ordered),
             )
         except (KeyError, ValueError, TypeError, AssertionError) as e:
             rejected.append((sid, f"unusable catalog item ({e!r})"))
@@ -153,6 +156,9 @@ def _merge(a: ManifestEntry, b: ManifestEntry) -> ManifestEntry:
         start_ns=min(a.start_ns, b.start_ns),  # type: ignore[type-var]
         end_ns=max(a.end_ns, b.end_ns),  # type: ignore[type-var]
         marks=tuple(sorted(a.marks + b.marks)),
+        discontinuities=None if a.discontinuities is None or b.discontinuities is None
+        else a.discontinuities + b.discontinuities,
+        time_ordered=None if a.time_ordered is None or b.time_ordered is None else a.time_ordered and b.time_ordered,
     )
 
 

@@ -31,8 +31,13 @@ import icechunk as ic
 import numpy as np
 import zarr
 from earthscope_virtual.conventions import (
+    CATALOG_FIELD_DIM,
+    CATALOG_FIELDS,
+    CATALOG_UNKNOWN,
+    DAY_CATALOG_ARRAY,
     DAY_DIM,
     DAY_TIMES_ARRAY,
+    DISCONTINUITIES,
     FIRST_MARK,
     LAST_MARK,
     LEAF_DT_ATTR,
@@ -40,6 +45,7 @@ from earthscope_virtual.conventions import (
     LEGACY_DAY_START_ARRAY,
     MARK_DIM,
     N_MARKS,
+    TIME_ORDERED,
     timing_irregular,
 )
 from earthscope_virtual.inventory import InventoryRow, merge_rows
@@ -47,11 +53,14 @@ from virtualizarr.manifests import ManifestStore
 
 from .._time import NS_PER_DAY, day_of_ns
 from ..parser.arrays import (
+    CATALOG_DTYPE,
+    DAY_CATALOG_ATTRS,
     DAY_DTYPE,
     DAY_TIMES_ATTRS,
     ChannelSeries,
     ChannelSpec,
     build_channel_group,
+    day_catalog_values,
     day_times_values,
     group_channels,
 )
@@ -93,6 +102,8 @@ MANIFEST_SPLIT_DAYS = 365
 # Days per chunk of the native day_times array: 16 x 26 x 8 B = 3.3 KB, under
 # the inline threshold, so its chunks live inside the manifest.
 DAY_CHUNK_DAYS = 16
+# Days per chunk of day_catalog: 256 x 2 x 4 B = 2 KB, also inlined.
+CATALOG_CHUNK_DAYS = 256
 # Manifests fetched and rewritten at once during a commit (Icechunk's default
 # is 1). A commit rewrites about two manifests per touched channel, so one at a
 # time made commits of a few thousand channels take minutes on S3.
@@ -344,8 +355,15 @@ def _record_inventory(
     if row is None:
         return
     if series.spec.per_day_origins:
-        # Counted over the whole stored array, so re-ingesting a day never double counts.
-        row = replace(row, timing_irregular_days=_count_irregular_days(root, series.spec))
+        # Counted over the whole stored arrays, so re-ingesting a day never double counts.
+        tear_days, tears, unordered = _count_catalog_days(root, series.spec)
+        row = replace(
+            row,
+            timing_irregular_days=_count_irregular_days(root, series.spec),
+            discontinuity_days=tear_days,
+            discontinuities=tears,
+            unordered_days=unordered,
+        )
     merge_rows(result.inventory, [row])
 
 
@@ -358,44 +376,73 @@ def _write_days(
     segments: Iterable[ChannelSegment],
     result: IngestResult,
 ) -> None:
-    """Record each written day's sample times and hour marks in ``day_times``; flag mid-day timing changes.
+    """Record each written day in ``day_times`` (sample times, hour marks) and ``day_catalog``; flag mid-day timing changes.
 
-    ``day_times`` is a plain Zarr array (virtualizarr can only append along
-    ``time``), created or grown to ``n_days`` and written one slice per call.
+    Both are plain Zarr arrays (virtualizarr can only append along ``time``),
+    created or grown to ``n_days`` and written one slice per call. A leaf
+    written before ``day_catalog`` existed gets one, -1 (unknown) for its
+    earlier days.
     """
     segments = list(segments)
     group = root[spec.path]
     assert isinstance(group, zarr.Group)
-    try:
-        table = group[DAY_TIMES_ARRAY]
-        assert isinstance(table, zarr.Array)
-        if table.shape[0] < n_days:
-            table.resize((n_days, N_MARKS))
-    except KeyError:
-        table = group.create_array(
-            DAY_TIMES_ARRAY,
-            shape=(n_days, N_MARKS),
-            chunks=(DAY_CHUNK_DAYS, N_MARKS),
-            dtype=DAY_DTYPE,
-            fill_value=np.datetime64("NaT", "ns"),
-            dimension_names=[DAY_DIM, MARK_DIM],
-            attributes=dict(DAY_TIMES_ATTRS),
-        )
+    times = _day_table(group, DAY_TIMES_ARRAY, n_days, N_MARKS, DAY_DTYPE, np.datetime64("NaT", "ns"),
+                       DAY_CHUNK_DAYS, MARK_DIM, DAY_TIMES_ATTRS)
+    catalog = _day_table(group, DAY_CATALOG_ARRAY, n_days, len(CATALOG_FIELDS), CATALOG_DTYPE, CATALOG_UNKNOWN,
+                         CATALOG_CHUNK_DAYS, CATALOG_FIELD_DIM, DAY_CATALOG_ATTRS)
     if not segments:
         return
     lo = (min(s.day for s in segments) - first_day).days
     hi = (max(s.day for s in segments) - first_day).days + 1
-    new = day_times_values(first_day + timedelta(days=lo), hi - lo, {s.day: s for s in segments})
+    by_day = {s.day: s for s in segments}
     written = np.zeros(hi - lo, dtype=bool)
     written[[(s.day - first_day).days - lo for s in segments]] = True
     # Days in [lo, hi) that this write has nothing for keep their stored values;
     # a rewritten day is replaced as a whole (its old hour marks no longer apply).
-    table[lo:hi] = np.where(written[:, None], new, table[lo:hi])
+    for table, values in (
+        (times, day_times_values(first_day + timedelta(days=lo), hi - lo, by_day)),
+        (catalog, day_catalog_values(first_day + timedelta(days=lo), hi - lo, by_day)),
+    ):
+        table[lo:hi] = np.where(written[:, None], values, table[lo:hi])
 
     for segment in segments:
         start, end = segment.entry.start_ns, segment.entry.end_ns
         if start is not None and end is not None and timing_irregular(start, end, spec.grid.dt_ns):
             result.timing_irregular.append((spec.path, segment.day))
+
+
+def _day_table(
+    group: zarr.Group, name: str, n_days: int, n_cols: int, dtype: np.dtype, fill_value: Any,
+    chunk_days: int, col_dim: str, attributes: dict[str, Any],
+) -> zarr.Array:
+    """The leaf's per-day table ``name``, created or grown to ``n_days`` rows."""
+    try:
+        table = group[name]
+        assert isinstance(table, zarr.Array)
+        if table.shape[0] < n_days:
+            table.resize((n_days, n_cols))
+        return table
+    except KeyError:
+        return group.create_array(
+            name,
+            shape=(n_days, n_cols),
+            chunks=(chunk_days, n_cols),
+            dtype=dtype,
+            fill_value=fill_value,
+            dimension_names=[DAY_DIM, col_dim],
+            attributes=dict(attributes),
+        )
+
+
+def _count_catalog_days(root: zarr.Group, spec: ChannelSpec) -> tuple[int, int, int]:
+    """(days with catalog tears, tears in all, days out of time order) over the stored ``day_catalog``."""
+    group = root[spec.path]
+    assert isinstance(group, zarr.Group)
+    if DAY_CATALOG_ARRAY not in group:
+        return 0, 0, 0
+    table = np.asarray(group[DAY_CATALOG_ARRAY][:])  # type: ignore[index]
+    tears = table[:, DISCONTINUITIES]
+    return int((tears > 0).sum()), int(tears[tears > 0].sum()), int((table[:, TIME_ORDERED] == 0).sum())
 
 
 def _count_irregular_days(root: zarr.Group, spec: ChannelSpec) -> int:

@@ -83,8 +83,17 @@ chunk's earliest sample. So offset changes between days, e.g. after a
 restart, are exact with no extra reads. Readers refine timestamps hour by
 hour from the marks (see the `earthscope-virtual` README), so a change that
 persists shifts timestamps from the next hour on. New leaves have no `time`
-array, so each commit writes two arrays per touched channel (`trace`,
-`day_times`; `day_times` chunks hold 16 days, 3.3 KB, inside the manifest).
+array, so each commit writes three arrays per touched channel: `trace`,
+`day_times` (chunks of 16 days, 3.3 KB) and `day_catalog` (chunks of 256
+days, 2 KB), the last two stored inside the manifest.
+
+`day_catalog` keeps the catalog's `discontinuity_count` and
+`time_ordered_records` for each channel-day, and `/meta` counts them per
+channel (`discontinuity_days`, `discontinuities`, `unordered_days`), recounted
+over the whole array on each ingest so re-ingesting a day never double
+counts. A leaf built before `day_catalog` existed gets one on its next
+ingest, with -1 (unknown) for its earlier days. For exact gaps and overlaps,
+readers use `earthscope_virtual.find_time_tears`.
 
 A day whose `end - start` is not a whole number of samples changed timing
 *within* the day; within each hour, samples after a change are rounded to

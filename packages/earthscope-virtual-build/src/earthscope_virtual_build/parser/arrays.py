@@ -6,6 +6,8 @@ Layout: ``/<network>/<station>/<location>.<channel>``. Each leaf group holds
   station-day object, decoded by the ``earthscope.mseed`` codec;
 * ``day_times``: each channel-day's first and last sample time and hour
   marks (from the manifest / catalog entry);
+* ``day_catalog``: each channel-day's catalog discontinuity count and
+  time-order flag (-1 where unknown);
 
 plus leaf attributes recording the time-axis origin and spacing; the reader
 builds its lazy time index from these (see :mod:`earthscope_virtual.conventions`).
@@ -32,6 +34,10 @@ from virtualizarr.manifests.utils import create_v3_array_metadata
 from earthscope_virtual.codecs import MSEED_CODEC_NAME, SYNTHETIC_TIME_CODEC_NAME
 from earthscope_virtual.codecs.synthetic_time import encode_header
 from earthscope_virtual.conventions import (
+    CATALOG_FIELD_DIM,
+    CATALOG_FIELDS,
+    CATALOG_UNKNOWN,
+    DAY_CATALOG_ARRAY,
     DAY_DIM,
     DAY_TIMES_ARRAY,
     FIRST_MARK,
@@ -41,8 +47,10 @@ from earthscope_virtual.conventions import (
     LEAF_DT_ATTR,
     LEAF_T0_ATTR,
     MARK_DIM,
+    DISCONTINUITIES,
     N_MARKS,
     TIME_ATTRS,
+    TIME_ORDERED,
     day_origin_ns,
     hour_marks_ns,
 )
@@ -56,10 +64,12 @@ __all__ = [
     "ChannelSeries",
     "ChannelSpec",
     "build_channel_group",
+    "build_day_catalog_array",
     "build_day_times_array",
     "build_hierarchy",
     "build_time_array",
     "build_trace_array",
+    "day_catalog_values",
     "day_times_values",
     "group_channels",
     "leaf_attributes",
@@ -69,6 +79,12 @@ DAY_DTYPE = np.dtype("datetime64[ns]")
 DAY_TIMES_ATTRS: dict[str, Any] = {
     "long_name": "first sample, last sample and hour marks of each channel-day",
     "marks": ["first", "last", *(f"hour_{h:02d}" for h in range(HOURS_PER_DAY))],
+}
+CATALOG_DTYPE = np.dtype("int32")
+DAY_CATALOG_ATTRS: dict[str, Any] = {
+    "long_name": "the EarthScope catalog's discontinuity count and time-order flag of each channel-day",
+    "fields": list(CATALOG_FIELDS),
+    "unknown": CATALOG_UNKNOWN,
 }
 
 
@@ -254,6 +270,47 @@ def day_times_values(
     return values
 
 
+def day_catalog_values(
+    start: date, n_days: int, segments: Mapping[date, ChannelSegment]
+) -> np.ndarray:
+    """``day_catalog`` for days ``[start, start + n_days)``: ``(n_days, 2)`` int32, -1 where unknown."""
+    values = np.full((n_days, len(CATALOG_FIELDS)), CATALOG_UNKNOWN, dtype=CATALOG_DTYPE)
+    for day, segment in segments.items():
+        i = (day - start).days
+        if not 0 <= i < n_days:
+            continue
+        entry = segment.entry
+        if entry.discontinuities is not None:
+            values[i, DISCONTINUITIES] = entry.discontinuities
+        if entry.time_ordered is not None:
+            values[i, TIME_ORDERED] = int(entry.time_ordered)
+    return values
+
+
+def build_day_catalog_array(
+    start: date, n_days: int, segments: Mapping[date, ChannelSegment]
+) -> ManifestArray:
+    """``day_catalog`` as a single inlined chunk (for in-memory stores)."""
+    values = day_catalog_values(start, n_days, segments)
+    manifest = ChunkManifest.from_arrays(
+        paths=np.full((1, 1), INLINED_CHUNK_PATH, dtype=np.dtypes.StringDType()),
+        offsets=np.zeros((1, 1), dtype=np.uint64),
+        lengths=np.array([[values.nbytes]], dtype=np.uint64),
+        inlined={(0, 0): values.astype("<i4").tobytes()},
+        validate_paths=False,
+    )
+    metadata = create_v3_array_metadata(
+        shape=values.shape,
+        data_type=CATALOG_DTYPE,
+        chunk_shape=values.shape,
+        fill_value=CATALOG_UNKNOWN,
+        codecs=[{"name": "bytes", "configuration": {"endian": "little"}}],
+        dimension_names=[DAY_DIM, CATALOG_FIELD_DIM],
+        attributes=dict(DAY_CATALOG_ATTRS),
+    )
+    return ManifestArray(metadata=metadata, chunkmanifest=manifest)
+
+
 def build_day_times_array(
     start: date, n_days: int, segments: Mapping[date, ChannelSegment]
 ) -> ManifestArray:
@@ -293,8 +350,8 @@ def build_channel_group(
     ``t0_ns`` is the time origin recorded in the leaf attributes. It defaults
     to the start of ``start`` plus the channel's default offset; pass the
     existing origin when the group will be appended to an array that begins
-    earlier. ``day_arrays=False`` leaves out ``day_times`` (Icechunk ingest
-    writes it natively). Only leaves written before per-day origins have a
+    earlier. ``day_arrays=False`` leaves out ``day_times`` and ``day_catalog``
+    (Icechunk ingest writes them natively). Only leaves written before per-day origins have a
     ``time`` array; it is built here when appending to one.
     """
     if n_days < 1:
@@ -304,6 +361,7 @@ def build_channel_group(
         arrays["time"] = build_time_array(spec, start, n_days, segments)
     elif day_arrays:
         arrays[DAY_TIMES_ARRAY] = build_day_times_array(start, n_days, segments)
+        arrays[DAY_CATALOG_ARRAY] = build_day_catalog_array(start, n_days, segments)
     return ManifestGroup(
         arrays=arrays,
         attributes=leaf_attributes(spec, day_start_ns(start) + spec.time_offset_ns if t0_ns is None else t0_ns),

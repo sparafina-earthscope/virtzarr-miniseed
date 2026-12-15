@@ -8,11 +8,13 @@ from .open import (
     open_lazy_datatree,
     open_lazy_datatree_parallel,
 )
+from .tears import find_time_tears
 from .zarr_meta import open_lazy_datatree_parallel_zarr_meta
 
 __all__ = [
     "ChunkedTimeIndex",
     "RegularTimeIndex",
+    "find_time_tears",
     "install_regular_time_index",
     "install_time_index",
     "open_lazy_datatree",

@@ -168,7 +168,14 @@ class LocalArchive:
         offset = 0
         for record in MS3Record.from_buffer(data):
             span = spans.setdefault(record.sourceid, {"first": offset, "start": record.starttime,
-                                                      "end": record.endtime, "marks": []})
+                                                      "end": record.endtime, "marks": [],
+                                                      "tears": 0, "ordered": True, "prev": None})
+            if span["prev"] is not None:  # like the catalog: tears and order between consecutive records
+                prev_start, prev_end = span["prev"]
+                dt = 1e9 / record.samprate
+                span["tears"] += abs(record.starttime - (prev_end + dt)) > dt / 2
+                span["ordered"] &= record.starttime >= prev_start
+            span["prev"] = (record.starttime, record.endtime)
             span["last"] = offset + record.reclen
             span["start"], span["end"] = min(span["start"], record.starttime), max(span["end"], record.endtime)
             span["marks"].append({"timestamp": _iso(record.starttime), "offset": offset})
@@ -181,9 +188,9 @@ class LocalArchive:
                 "byte_offset": span["first"],
                 "byte_count": span["last"] - span["first"],
                 "object_version_id": self.SOURCE_VERSION,
-                "time_ordered_records": True,
+                "time_ordered_records": bool(span["ordered"]),
                 "ts_time_byteoffset": span["marks"],  # every record; the real index has ~one per hour
-                "discontinuity_count": 0,
+                "discontinuity_count": int(span["tears"]),
             }
             for sid, span in spans.items()
         ]

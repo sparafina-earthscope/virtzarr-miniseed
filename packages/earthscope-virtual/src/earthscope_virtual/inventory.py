@@ -11,9 +11,14 @@ Two kinds of columns, with separate owners:
 
 * **Data columns** (path, ids, ``sample_rate``, ``dtype``, ``start``/``end``,
   ``timing_irregular_days``: how many of the channel's days changed timing
-  within the day, see :func:`~earthscope_virtual.conventions.timing_irregular`)
-  are maintained by ingest, in the same commit as the references they
-  describe.
+  within the day, see :func:`~earthscope_virtual.conventions.timing_irregular`;
+  ``discontinuity_days`` / ``discontinuities``: how many days the EarthScope
+  catalog reports time tears (gaps or overlaps) for, and how many tears in
+  all; ``unordered_days``: days whose records are not in time order) are
+  maintained by ingest, in the same commit as the references they describe.
+  The catalog counts cover only days ingested since they were added (see
+  ``day_catalog`` in :mod:`earthscope_virtual.conventions`); to find each tear
+  exactly, use :func:`~earthscope_virtual.reader.find_time_tears`.
 * **Metadata columns** (``site``, ``latitude``, ``longitude``, ``elevation``,
   ``sensor``, ``units``, ``metadata_as_of``, and the derived ``bbox``)
   describe the channel epoch in force at the channel's last sample. The
@@ -52,7 +57,7 @@ _STRING_COLUMNS = (
     "path", "source_id", "network", "station", "location", "channel", "dtype", "site", "sensor", "units",
 )
 _FLOAT_COLUMNS = ("sample_rate", "latitude", "longitude", "elevation")
-_INT_COLUMNS = ("timing_irregular_days",)
+_INT_COLUMNS = ("timing_irregular_days", "discontinuity_days", "discontinuities", "unordered_days")
 _TIME_COLUMNS = {"start": "start_ns", "end": "end_ns", "metadata_as_of": "metadata_as_of_ns"}
 METADATA_COLUMNS = ("site", "latitude", "longitude", "elevation", "sensor", "units")
 
@@ -70,6 +75,9 @@ class InventoryRow:
     start_ns: int  # first sample time
     end_ns: int  # last sample time
     timing_irregular_days: int = 0  # days whose timing changed within the day
+    discontinuity_days: int = 0  # days the catalog reports time tears (gaps / overlaps) for
+    discontinuities: int = 0  # the catalog's tears, summed over those days
+    unordered_days: int = 0  # days whose records the catalog reports out of time order
     # StationXML (written by refresh_metadata only); unknown = "" / NaN.
     site: str = ""
     latitude: float = math.nan

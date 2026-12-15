@@ -52,6 +52,7 @@ import zarr.api.asynchronous
 import numpy as np
 
 from ..conventions import (
+    DAY_CATALOG_ARRAY,
     DAY_TIMES_ARRAY,
     FIRST_MARK,
     HOUR_MARK0,
@@ -70,8 +71,8 @@ from ..conventions import (
 from .chunked_index import ChunkedTimeIndex, auto_days_per_chunk
 from .index import RegularTimeIndex
 
-# Stored variables that only serve the time index.
-_INDEX_VARIABLES = [LEGACY_TIME_ARRAY, DAY_TIMES_ARRAY, *LEGACY_DAY_ARRAYS]
+# Per-day arrays the openers read or hide; they are not part of the datasets.
+_INDEX_VARIABLES = [LEGACY_TIME_ARRAY, DAY_TIMES_ARRAY, DAY_CATALOG_ARRAY, *LEGACY_DAY_ARRAYS]
 
 TraceDType = Literal["float64", "float32"] | None
 DaysPerChunk = int | Literal["auto"]

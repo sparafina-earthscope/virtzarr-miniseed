@@ -50,6 +50,10 @@ class ManifestEntry:
     # Start times (epoch ns) of records about each hour boundary, from the
     # catalog's hourly index; empty when unknown.
     marks: tuple[int, ...] = ()
+    # The catalog's count of time tears (gaps and overlaps) in these records,
+    # and whether they are in time order; None when the catalog doesn't say.
+    discontinuities: int | None = None
+    time_ordered: bool | None = None
 
 
 @dataclass(frozen=True)

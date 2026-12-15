@@ -9,6 +9,12 @@ Layout: ``/<network>/<station>/<location>.<channel>`` leaf groups, each with
   (``[:, 1]``), and one *hour mark* per UTC hour (``[:, 2 + h]``): the
   start time of the record in effect during hour ``h`` (the first record
   starting in the hour, else the latest one before it). NaT where unknown;
+* ``day_catalog`` (dimensions ``day``, ``catalog_field``; int32), per
+  channel-day, what the EarthScope catalog says about its records:
+  ``[:, 0]`` its ``discontinuity_count`` (time tears: gaps and overlaps, as
+  the catalog counts them) and ``[:, 1]`` whether its records are in time
+  order (1 / 0). -1 where unknown (days ingested before this array existed,
+  or without a catalog value);
 * group attributes :data:`LEAF_T0_ATTR` (the first day's start plus the
   channel's default sampling offset) and :data:`LEAF_DT_ATTR` (sample
   period);
@@ -56,6 +62,11 @@ TIME_ATTRS: dict[str, Any] = {
 DAY_DIM = "day"
 MARK_DIM = "mark"
 DAY_TIMES_ARRAY = "day_times"
+DAY_CATALOG_ARRAY = "day_catalog"
+CATALOG_FIELD_DIM = "catalog_field"
+CATALOG_FIELDS = ("discontinuities", "time_ordered")
+DISCONTINUITIES, TIME_ORDERED = 0, 1  # day_catalog columns
+CATALOG_UNKNOWN = -1
 HOURS_PER_DAY = 24
 FIRST_MARK, LAST_MARK, HOUR_MARK0 = 0, 1, 2  # day_times columns; hour h is HOUR_MARK0 + h
 N_MARKS = HOUR_MARK0 + HOURS_PER_DAY

@@ -50,6 +50,23 @@ def test_split_channels_merge_into_one_range():
     assert e.start_ns < e.end_ns
 
 
+def test_items_carry_the_catalogs_tear_count_and_time_order():
+    (e,), _ = parse_catalog_items([{**_item(), "discontinuity_count": 3, "time_ordered_records": False}], SOURCE)
+    assert (e.discontinuities, e.time_ordered) == (3, False)
+    (e,), _ = parse_catalog_items([_item()], SOURCE)  # not given: unknown
+    assert (e.discontinuities, e.time_ordered) == (None, None)
+
+
+def test_split_channels_add_their_tears():
+    items = [{**_item(offset=0, end="2024-10-02T06:00:00.000000Z"), "discontinuity_count": 1, "time_ordered_records": True},
+             {**_item(offset=4096, start="2024-10-02T12:00:00.000000Z"), "discontinuity_count": 2,
+              "time_ordered_records": False}]
+    (e,), _ = parse_catalog_items(items, SOURCE)
+    assert (e.discontinuities, e.time_ordered) == (3, False)
+    (e,), _ = parse_catalog_items([items[0], _item(offset=4096, start="2024-10-02T12:00:00.000000Z")], SOURCE)
+    assert (e.discontinuities, e.time_ordered) == (None, None)  # one part unknown: the whole is
+
+
 def test_items_outside_the_objects_day_are_left_out():
     item = _item(start="2024-10-01T23:00:00.000000Z", end="2024-10-01T23:59:59.000000Z")
     entries, rejected = parse_catalog_items([item], SOURCE)
@@ -63,6 +80,7 @@ def test_saved_anmo_catalog():
     bhz = next(e for e in manifest.entries if e.source_id == "FDSN:IU_ANMO_00_B_H_Z")
     assert bhz.url.startswith("s3://earthscope-geophysical-data/") and bhz.etag
     assert len(bhz.marks) == 24
+    assert (bhz.discontinuities, bhz.time_ordered) == (0, True)
 
 
 def test_head_lookup_reads_the_source_metadata():

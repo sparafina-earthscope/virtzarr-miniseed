@@ -107,3 +107,17 @@ def test_whole_channel_day_matches_the_archive(resolved, anmo_tree, source_id):
     tolerance = dt // 2 if irregular else offset_tolerance_ns(dt)  # clock jitter on a regular day
     got = assert_day_matches_source(leaf, seg.day, raw, source_id, label_tolerance_ns=tolerance)
     assert got.samples > 0.9 * 86_400 * 1e9 / dt, got  # essentially a whole day of data
+
+
+def test_find_time_tears_agrees_with_the_catalog(resolved, tmp_path):
+    """The catalog reports no discontinuities for any IU.ANMO channel that day; neither do the records."""
+    from earthscope_virtual import find_time_tears
+
+    repo = local_repository(tmp_path / "repo", resolved.archive)
+    ingest(repo, resolved)
+    store = repo.readonly_session("main").store
+    for source_id in WHOLE_DAY_CHANNELS:
+        seg = next(s for s in resolved.segments if s.source_id == source_id)
+        assert seg.entry.discontinuities == 0 and seg.entry.time_ordered
+        _, net, sta, loc, band, inst, orient = source_id.replace("FDSN:", "_").split("_")
+        assert find_time_tears(store, f"{net}/{sta}/{loc}.{band}{inst}{orient}").empty, source_id

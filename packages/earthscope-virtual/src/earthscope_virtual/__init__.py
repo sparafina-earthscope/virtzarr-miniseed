@@ -19,6 +19,7 @@ from .inventory import export_inventory, open_inventory
 from .reader import (
     ChunkedTimeIndex,
     RegularTimeIndex,
+    find_time_tears,
     install_regular_time_index,
     install_time_index,
     open_lazy_datatree,
@@ -36,6 +37,7 @@ __all__ = [
     "SyntheticTimeCodec",
     "export_inventory",
     "fetch_station_metadata",
+    "find_time_tears",
     "install_regular_time_index",
     "install_time_index",
     "open_inventory",

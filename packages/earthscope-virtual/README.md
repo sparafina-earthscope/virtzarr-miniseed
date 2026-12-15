@@ -87,10 +87,12 @@ walk. Both accept any Zarr store built for this layout, not only Icechunk.
     latitude, longitude, elevation                                (record)  float64
     metadata_as_of                                                (record)  datetime64[ms]
     timing_irregular_days                                         (record)  int64
+    discontinuity_days, discontinuities, unordered_days           (record)  int64
     bbox                                                          (record)  WKB bytes
 /<network>/<station>/<location>.<channel>
     trace       (time)        int32 / float32 / float64, one chunk per UTC day
     day_times   (day, mark)   datetime64[ns], per channel-day: first sample, last sample, 24 hour marks (NaT: none)
+    day_catalog (day, catalog_field)  int32, per channel-day: the catalog's discontinuity count, records in time order (1/0) (-1: unknown)
 ```
 
 * **Timestamps are the channel's real sample times.** Each channel samples at
@@ -112,7 +114,13 @@ walk. Both accept any Zarr store built for this layout, not only Icechunk.
 * `day_times[:, 0]` / `[:, 1]` hold each channel-day's first and last sample
   time and `[:, 2 + h]` hour `h`'s mark. The openers build the time index
   from it and leave it out of the datasets.
-* There is no stored time array (keeping commits to two arrays per channel).
+* `day_catalog[:, 0]` / `[:, 1]` hold what the EarthScope catalog says about
+  each channel-day's records: its `discontinuity_count` (time tears, gaps
+  and overlaps together) and whether they are in time order. The openers
+  leave it out of the datasets too; `/meta` sums it per channel (see
+  [Gaps and overlaps](#gaps-and-overlaps-time-tears)).
+* There is no stored time array (keeping commits to three small arrays per
+  channel).
   Timestamps follow from `day_times` and the leaf attributes: see
   `earthscope_virtual.conventions`, or let the openers build them.
 * `trace` sets `_FillValue`, so gaps and missing days decode to NaN.
@@ -191,8 +199,8 @@ The codecs alone decode the samples, and plain xarray opens the groups
 (`xr.open_datatree(store, engine="zarr", consolidated=False, chunks=None)`),
 but:
 
-* **No timestamps.** There is no stored `time` array (it would add a third
-  array to every commit). Timestamps are computed from `day_times` and the
+* **No timestamps.** There is no stored `time` array (it would add
+  another array to every commit). Timestamps are computed from `day_times` and the
   leaf attributes, per day and per hour, by `ChunkedTimeIndex`. Plain xarray
   sees a `time` dimension with no coordinate, so `.sel(time=...)` doesn't
   work.
@@ -261,7 +269,8 @@ codec places each segment at the slot nearest its start on the day's grid:
   mark picks up the new timing. Such days are counted in `/meta`
   (`timing_irregular_days`).
 * **Overlaps** map both segments to the same slots; the one decoded later
-  wins.
+  wins, so which of the overlapping samples you read depends on decode
+  order. `find_time_tears` (below) shows where that happens.
 * **A different sample rate or sample type** (e.g. a channel switched from 40
   to 100 Hz, or from integer to float encoding, after its array was laid out)
   cannot be placed on the grid. The codec raises
@@ -272,8 +281,35 @@ codec places each segment at the slot nearest its start on the day's grid:
   earlier versions, or a change undone within one batch (see
   `verify` in the `earthscope-virtual-build` README).
 
-Gaps are not recorded separately (`day_times` holds only first/last samples
-and hour marks); find them with `trace.isnull()` on the data you load.
+### Finding tears
+
+Two ways, a cheap one for finding suspect channels and an exact one for the
+days you care about:
+
+* **`/meta`, from the catalog.** `discontinuity_days` (days the EarthScope
+  catalog reports tears for), `discontinuities` (its tears in all) and
+  `unordered_days` (days whose records aren't in time order). They come free
+  with the build, but don't tell gaps from overlaps or say where in the day
+  they are. They cover the days ingested since these columns were added;
+  earlier days count as unknown, not as clean.
+* **`find_time_tears`, from the records.** Fetches the chosen days' stored
+  bytes (ETag-checked, like reading `trace`), reads only their record
+  headers, and lists every gap and overlap with its first and last time and
+  number of samples:
+
+```python
+tears = ev.find_time_tears(store, "IU/ANMO/00.BHZ", start="2025-10-02", end="2025-10-03")
+tears[tears.kind == "overlap"]          # path, day, kind, start, end, samples
+```
+
+```python
+inv = ev.open_inventory(store, station_metadata=False)
+suspect = inv[inv.discontinuity_days > 0].path     # then look closer at those
+```
+
+Each day costs one fetch of its byte range (a whole channel-day), so ask for
+the days you need. Gaps also show as NaN in the data you load
+(`trace.isnull()`).
 
 ## Compatibility
 

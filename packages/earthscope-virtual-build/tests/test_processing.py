@@ -335,9 +335,10 @@ def test_offset_change_between_days_is_exact(repo, local_archive):
     assert time[86_400] == np.datetime64("2024-10-02T00:00:00.400")
     np.testing.assert_array_equal(leaf["trace"].values, np.arange(2 * 86_400))
 
-    # Plain zarr sees each day's first and last sample and hour marks in day_times (no time array).
+    # Plain zarr sees each day's first and last sample and hour marks in day_times, and the
+    # catalog's per-day values in day_catalog (no time array).
     group = zarr.open_group(repo.readonly_session("main").store, mode="r")["UW/OFF/.LHZ"]
-    assert sorted(group.array_keys()) == ["day_times", "trace"]
+    assert sorted(group.array_keys()) == ["day_catalog", "day_times", "trace"]
     assert group["day_times"].shape == (2, 26)
     np.testing.assert_array_equal(
         group["day_times"][1, :2], np.array(["2024-10-02T00:00:00.400", "2024-10-02T23:59:59.400"], dtype="datetime64[ns]")
@@ -396,6 +397,49 @@ def test_timing_change_within_a_day_is_flagged(repo, local_archive):
     leaf = _open(repo)["UW/OFF/.LHZ"]
     assert leaf["time"].values[43_200] == np.datetime64("2024-10-01T12:00:01.400")
     assert leaf["trace"].sel(time="2024-10-01T18:00:00.400").values == 43_200 + 6 * 3_600
+
+
+def _gappy_day(local_archive, day, base=0):
+    """UW.TRN.LHZ: two hours of 1 Hz data with a ten-minute gap (one tear)."""
+    runs = [Trace("", "LHZ", "00:00:00", 1.0, np.arange(base, base + 3_600, dtype=np.int32)),
+            Trace("", "LHZ", "01:10:00", 1.0, np.arange(base, base + 3_000, dtype=np.int32))]
+    local_archive.write("UW", "TRN", day, runs)
+
+
+def _catalog_counts(repo, path="UW/TRN/.LHZ"):
+    from earthscope_virtual.inventory import open_inventory
+
+    inv = open_inventory(repo.readonly_session("main").store, station_metadata=False).set_index("path")
+    return inv.loc[path, ["discontinuity_days", "discontinuities", "unordered_days"]].tolist()
+
+
+def test_catalog_tears_are_counted_once_per_day(repo, local_archive):
+    _gappy_day(local_archive, D1)
+    _gappy_day(local_archive, D2)
+    ingest(repo, _resolve(local_archive, D1, D2))
+    assert _catalog_counts(repo) == [2, 2, 0]
+    ingest(repo, _resolve(local_archive, D2, D2))  # re-ingest: replaced, not added
+    assert _catalog_counts(repo) == [2, 2, 0]
+    local_archive.write("UW", "TRN", D2, [Trace("", "LHZ", "00:00:00", 1.0, np.arange(7_200, dtype=np.int32))])
+    ingest(repo, _resolve(local_archive, D2, D2))  # republished without the gap
+    assert _catalog_counts(repo) == [1, 1, 0]
+
+
+def test_leaf_without_day_catalog_gets_one_on_append(repo, local_archive):
+    """Leaves built before day_catalog keep working; their earlier days count as unknown."""
+    _gappy_day(local_archive, D1)
+    ingest(repo, _resolve(local_archive, D1, D1))
+    session = repo.writable_session("main")
+    del zarr.open_group(session.store, mode="a")["UW/TRN/.LHZ/day_catalog"]  # as an older build left it
+    session.commit("drop day_catalog")
+    assert "day_catalog" not in zarr.open_group(repo.readonly_session("main").store, mode="r")["UW/TRN/.LHZ"]
+    np.testing.assert_array_equal(_open(repo)["UW/TRN/.LHZ"]["trace"].values[:3_600], np.arange(3_600))
+
+    _gappy_day(local_archive, D2)
+    ingest(repo, _resolve(local_archive, D2, D2))
+    table = zarr.open_group(repo.readonly_session("main").store, mode="r")["UW/TRN/.LHZ/day_catalog"][:]
+    assert table.tolist() == [[-1, -1], [1, 1]]
+    assert _catalog_counts(repo) == [1, 1, 0]  # only the day it knows about
 
 
 def test_openers_never_serialize_the_icechunk_store(repo, local_archive, monkeypatch):

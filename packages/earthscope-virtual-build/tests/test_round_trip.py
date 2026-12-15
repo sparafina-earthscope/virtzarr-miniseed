@@ -84,11 +84,11 @@ def built(tmp_path_factory):
         archive=archive.archive,
     ).run()
     tree = open_lazy_datatree(repo.readonly_session("main").store)
-    return report, tree, raw
+    return report, tree, raw, repo
 
 
 def test_build_report(built):
-    report, _, _ = built
+    report, *_ = built
     assert report.failed == {}
     assert report.batches == 2  # March and April, the second appended to the first
     assert report.station_days == len(DAYS)
@@ -98,7 +98,7 @@ def test_build_report(built):
 
 
 def test_arrays_span_every_day(built):
-    _, tree, _ = built
+    _, tree, *_ = built
     for path, dt in DT_NS.items():
         assert tree[path].sizes["time"] == len(DAYS) * NS_PER_DAY // dt, path
 
@@ -106,20 +106,20 @@ def test_arrays_span_every_day(built):
 @pytest.mark.parametrize("path", [HHZ, LHZ, LDO])
 @pytest.mark.parametrize("day", DAYS)
 def test_clean_channels_match_their_source_exactly(built, path, day):
-    _, tree, raw = built
+    _, tree, raw, _ = built
     got = assert_day_matches_source(tree[path], day, raw[day], SOURCE_IDS[path])
     assert got.samples > 0 and got.overlapped_slots == 0 and got.max_label_error_ns == 0
 
 
 @pytest.mark.parametrize("day", [CLEAN, CLEAN_AGAIN])
 def test_bhz_clean_day_is_exact_at_its_sub_sample_offset(built, day):
-    _, tree, raw = built
+    _, tree, raw, _ = built
     got = assert_day_matches_source(tree[BHZ], day, raw[day], SOURCE_IDS[BHZ])
     assert got.samples == 30 * 60 * 40 and got.max_label_error_ns == 0
 
 
 def test_bhz_gap_reads_as_nan_between_exact_runs(built):
-    _, tree, raw = built
+    _, tree, raw, _ = built
     got = assert_day_matches_source(tree[BHZ], GAP, raw[GAP], SOURCE_IDS[BHZ])
     assert got.samples == 55 * 60 * 40 and got.max_label_error_ns == 0
     gap = tree[BHZ]["trace"].sel(time=slice("2024-03-31T01:30:00.1", "2024-03-31T01:34:59.9")).values
@@ -127,7 +127,7 @@ def test_bhz_gap_reads_as_nan_between_exact_runs(built):
 
 
 def test_bhz_overlap_keeps_one_of_the_overlapping_samples(built):
-    _, tree, raw = built
+    _, tree, raw, _ = built
     got = assert_day_matches_source(tree[BHZ], OVERLAP, raw[OVERLAP], SOURCE_IDS[BHZ])
     assert got.overlapped_slots == 5 * 60 * 40  # 03:05-03:10
     assert got.slots == 15 * 60 * 40 and got.max_label_error_ns == 0
@@ -141,7 +141,7 @@ def test_bhz_restart_is_rounded_by_at_most_half_a_sample_then_exact(built):
     sample (06:00:00.007) rounds into the last slot of hour 5, whose label is
     12.462 ms earlier. Every later sample of the hour is exact.
     """
-    _, tree, raw = built
+    _, tree, raw, _ = built
     next_hour = int(np.datetime64("2024-04-02T06:00:00", "ns").astype(np.int64))
     got = assert_day_matches_source(tree[BHZ], RESTART, raw[RESTART], SOURCE_IDS[BHZ],
                                     label_tolerance_ns=DT_NS[BHZ] // 2, exact_from_ns=next_hour + DT_NS[BHZ])
@@ -150,17 +150,75 @@ def test_bhz_restart_is_rounded_by_at_most_half_a_sample_then_exact(built):
 
 
 def test_bhz_missing_day_is_all_gap(built):
-    _, tree, raw = built
+    _, tree, raw, _ = built
     got = assert_day_matches_source(tree[BHZ], MISSING, raw[MISSING], SOURCE_IDS[BHZ])
     assert got.samples == 0 and got.slots == 0
 
 
 def test_the_comparison_detects_wrong_data(built):
     """The check isn't vacuous: another day's records, or the wrong channel, don't match."""
-    _, tree, raw = built
+    _, tree, raw, _ = built
     with pytest.raises(AssertionError):
         assert_day_matches_source(tree[BHZ], CLEAN, raw[CLEAN_AGAIN], SOURCE_IDS[BHZ])  # same times, other values
     with pytest.raises(AssertionError):
         assert_day_matches_source(tree[BHZ], GAP, raw[CLEAN], SOURCE_IDS[BHZ])  # data where the source has a gap
     with pytest.raises(AssertionError):
         assert_day_matches_source(tree[BHZ], RESTART, raw[RESTART], SOURCE_IDS[BHZ])  # rounded labels need a tolerance
+
+
+# ---------------------------------------------------------------------------
+# time tears: the catalog's counts in /meta, and find_time_tears exactly
+# ---------------------------------------------------------------------------
+
+
+def test_meta_counts_the_catalogs_tears(built):
+    """The 40 Hz channel's gap, overlap and restart (after a gap) are tears; the overlap is out of order."""
+    from earthscope_virtual.inventory import open_inventory
+
+    inv = open_inventory(_store(built), station_metadata=False).set_index("path")
+    assert inv.loc[BHZ, ["discontinuity_days", "discontinuities", "unordered_days"]].tolist() == [3, 3, 1]
+    for clean in (HHZ, LHZ, LDO):
+        assert inv.loc[clean, ["discontinuity_days", "discontinuities", "unordered_days"]].tolist() == [0, 0, 0]
+
+
+def test_day_catalog_holds_each_days_values(built):
+    import zarr
+
+    group = zarr.open_group(_store(built), mode="r")[BHZ]
+    table = group["day_catalog"][:]
+    # discontinuities, time_ordered per day: the missing day is unknown (-1).
+    assert table.tolist() == [[0, 1], [1, 1], [1, 0], [1, 1], [-1, -1], [0, 1]]
+
+
+def test_find_time_tears_reports_each_gap_and_overlap_exactly(built):
+    from earthscope_virtual import find_time_tears
+
+    _, tree, raw, _ = built
+    tears = find_time_tears(_store(built), BHZ)
+    assert tears[["day", "kind"]].values.tolist() == [[GAP, "gap"], [OVERLAP, "overlap"], [RESTART, "gap"]]
+    gap, overlap, restart = tears.itertuples(index=False)
+    assert (str(gap.start), str(gap.end), gap.samples) == (
+        "2024-03-31 01:30:00.019538", "2024-03-31 01:34:59.994538", 5 * 60 * 40)
+    assert (str(overlap.start), str(overlap.end), overlap.samples) == (
+        "2024-04-01 03:05:00.019538", "2024-04-01 03:09:59.994538", 5 * 60 * 40)
+    # The restart resumes 12.462 ms short of a whole number of samples after the gap.
+    assert str(restart.start) == "2024-04-02 05:30:00.019538" and restart.samples == 10 * 60 * 40 - 1
+    # The exact overlap matches what the stored day shows (two candidate samples per slot).
+    got = assert_day_matches_source(tree[BHZ], OVERLAP, raw[OVERLAP], SOURCE_IDS[BHZ])
+    assert got.overlapped_slots == overlap.samples
+    for clean in (HHZ, LHZ, LDO):
+        assert find_time_tears(_store(built), clean).empty, clean
+
+
+def test_find_time_tears_for_some_days(built):
+    from earthscope_virtual import find_time_tears
+
+    tears = find_time_tears(_store(built), BHZ, start="2024-04-01", end=date(2024, 4, 1))
+    assert tears["kind"].tolist() == ["overlap"]
+    assert find_time_tears(_store(built), BHZ, start=MISSING).empty  # a missing day, then a clean one
+    with pytest.raises(ValueError, match="not an earthscope_virtual leaf"):
+        find_time_tears(_store(built), "UW/RTT")
+
+
+def _store(built):
+    return built[3].readonly_session("main").store
