@@ -398,6 +398,12 @@ def test_timing_change_within_a_day_is_flagged(repo, local_archive):
     assert leaf["time"].values[43_200] == np.datetime64("2024-10-01T12:00:01.400")
     assert leaf["trace"].sel(time="2024-10-01T18:00:00.400").values == 43_200 + 6 * 3_600
 
+    from earthscope_virtual import find_timing_changes
+
+    changes = find_timing_changes(repo.readonly_session("main").store, "UW/OFF/.LHZ")
+    assert changes[["day", "irregular", "shift_ns"]].values.tolist() == [[D1, True, 430_000_000]]  # .400 vs .970
+    assert str(changes["hour"].iloc[0]) == "2024-10-01 12:00:00"
+
 
 def _gappy_day(local_archive, day, base=0):
     """UW.TRN.LHZ: two hours of 1 Hz data with a ten-minute gap (one tear)."""

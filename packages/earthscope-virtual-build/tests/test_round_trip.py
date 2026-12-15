@@ -222,3 +222,34 @@ def test_find_time_tears_for_some_days(built):
 
 def _store(built):
     return built[3].readonly_session("main").store
+
+
+# ---------------------------------------------------------------------------
+# timing changes, from day_times alone
+# ---------------------------------------------------------------------------
+
+
+def test_find_timing_changes_reports_the_restart_hour(built):
+    from earthscope_virtual import find_timing_changes
+
+    changes = find_timing_changes(_store(built), BHZ)
+    # Only the restart day: from 06:00 the timestamps follow the new timing, 12.462 ms
+    # (7.000 - 19.538, wrapped onto the 25 ms grid) from the day's grid.
+    assert changes[["day", "irregular", "shift_ns"]].values.tolist() == [[RESTART, True, 12_462_000]]
+    assert str(changes["hour"].iloc[0]) == "2024-04-02 06:00:00"
+    for clean in (HHZ, LHZ, LDO):
+        assert find_timing_changes(_store(built), clean).empty, clean
+    assert find_timing_changes(_store(built), BHZ, start=CLEAN, end=OVERLAP).empty
+
+
+def test_find_timing_changes_matches_the_timestamps(built):
+    """The reported shift is the one the opened time coordinate uses for that hour."""
+    from earthscope_virtual import find_timing_changes
+
+    _, tree, _, _ = built
+    change = find_timing_changes(_store(built), BHZ).iloc[0]
+    hour_ns = change["hour"].value
+    day_offset_ns = 19_538_000
+    label = tree[BHZ]["trace"].sel(time=change["hour"] + np.timedelta64(30, "m")).time.values
+    slot_ns = (int(label.astype("datetime64[ns]").astype(np.int64)) - hour_ns - day_offset_ns) % DT_NS[BHZ]
+    assert slot_ns == change["shift_ns"] % DT_NS[BHZ]

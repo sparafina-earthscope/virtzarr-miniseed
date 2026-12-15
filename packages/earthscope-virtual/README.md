@@ -26,7 +26,7 @@ import earthscope_virtual as ev
 
 # Open a repository. Credentials are only for the bucket holding the
 # repository; the archive bytes it references are read anonymously.
-storage = ic.s3_storage(bucket="my-bucket", prefix="iu.icechunk", region="us-east-2", from_env=True)
+storage = ic.s3_storage(bucket="my-bucket", prefix="earthscope.icechunk", region="us-east-2", from_env=True)
 repo = ev.open_repository(storage)
 store = repo.readonly_session("main").store
 
@@ -278,7 +278,13 @@ codec places each segment at the slot nearest its start on the day's grid:
 * **Resuming at a new sub-sample timing** (e.g. after a restart): samples are
   rounded to the nearest slot, by at most half a sample, until the next hour
   mark picks up the new timing. Such days are counted in `/meta`
-  (`timing_irregular_days`).
+  (`timing_irregular_days`); `ev.find_timing_changes(store, path)` lists
+  them, with the hour from which timestamps follow the new timing and how
+  far it sits from the day's grid, from `day_times` alone (no samples are
+  read). One edge case: when the new timing is close to half a sample from
+  the old grid, the very first sample of that hour can still round into the
+  previous hour's last slot, labelled up to half a sample early; the rest of
+  the hour is exact.
 * **Overlaps** map both segments to the same slots; the one decoded later
   wins, so which of the overlapping samples you read depends on decode
   order. `find_time_tears` (below) shows where that happens.

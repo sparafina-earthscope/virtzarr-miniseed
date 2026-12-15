@@ -43,7 +43,7 @@ print(resolved.summary())
 dt = ev.open_lazy_datatree(evb.build_manifest_store(resolved))
 
 # 3b. ...or persist the references to Icechunk, ETag-pinned.
-repo = evb.local_repository("iu.icechunk")      # or open_or_create_repository(ic.s3_storage(...))
+repo = evb.local_repository("earthscope.icechunk")  # or open_or_create_repository(ic.s3_storage(...))
 print(evb.ingest(repo, resolved).summary())
 evb.refresh_metadata(repo)                      # station metadata for the /meta inventory
 ```
@@ -99,7 +99,14 @@ A day whose `end - start` is not a whole number of samples changed timing
 *within* the day; within each hour, samples after a change are rounded to
 the hour's grid. Ingest reports these (`IngestResult.timing_irregular`; "channel-days with
 timing changes" in the build report) and keeps a per-channel count in
-`/meta` (`timing_irregular_days`).
+`/meta` (`timing_irregular_days`). Readers find the days and hours with
+`earthscope_virtual.find_timing_changes`.
+
+These days are worth a look, but are not in themselves errors: a restart at
+a new timing is normal, and the data around it is placed to within half a
+sample. They are no longer how sample-rate or encoding changes would show up:
+the build skips those days (`--verify`) and the codec refuses to decode them
+(`MseedLayoutError`).
 
 Leaves from earlier layouts (`day_bounds`, `data_start`/`data_end`) cannot
 be appended to; rebuild.
@@ -144,21 +151,26 @@ the bucket publishes object-created notifications on SNS
 
 `build-icechunk` walks every station-day object under a prefix of the
 open-data bucket and writes ETag-pinned virtual references to an Icechunk
-repository on S3:
+repository on S3. Every example below writes to the **same** repository:
+build one repository and grow it, rather than one per network or station
+(see [One repository](#one-repository)).
 
 ```bash
+REPO=s3://my-bucket/earthscope.icechunk
+
 # Plan only: list the bucket, count batches; no API calls, no writes.
-build-icechunk miniseed/IU/2004 --repo s3://my-bucket/iu.icechunk --dry-run
+build-icechunk miniseed/IU/2004 --repo $REPO --dry-run
 
 # Build. Credentials for the *target* bucket come from the environment;
 # the open-data bucket itself is read anonymously.
-build-icechunk miniseed/IU/ --repo s3://my-bucket/iu.icechunk --region us-east-2 --report iu-report.json
+build-icechunk miniseed/IU/ --repo $REPO --region us-east-2 --report iu-report.json
 
-# IU.ANMO, one week; then the following week
-build-icechunk miniseed/IU/2025 --station ANMO --start 2025-01-01 --end 2025-01-07 \
-    --repo s3://my-bucket/iu-anmo.icechunk --region us-east-2
-build-icechunk miniseed/IU/2025 --station ANMO --start 2025-01-08 --end 2025-01-14 \
-    --repo s3://my-bucket/iu-anmo.icechunk --region us-east-2
+# Another network, into the same repository.
+build-icechunk miniseed/II/ --repo $REPO --region us-east-2 --report ii-report.json
+
+# Keep it current: the newest days of one station (or of everything).
+build-icechunk miniseed/IU/2026 --station ANMO --start 2026-09-01 --end 2026-09-07 \
+    --repo $REPO --region us-east-2
 ```
 
 `PREFIX` can be `miniseed/`, a network (`miniseed/IU/`), a year
@@ -196,6 +208,38 @@ build-icechunk miniseed/IU/2025 --station ANMO --start 2025-01-08 --end 2025-01-
 Run prefixes in chronological order: a channel's array starts at the first
 day written. Use one writer per branch.
 
+### One repository
+
+Put every network and station in one repository, under its
+`/<network>/<station>/<location>.<channel>` groups, and select what you need
+when reading, rather than building a repository per network or station:
+
+```python
+store = ev.open_repository(ic.s3_storage(bucket="my-bucket", prefix="earthscope.icechunk",
+                                         region="us-east-2", from_env=True)).readonly_session("main").store
+ev.open_lazy_datatree_parallel(store, group="IU/ANMO")             # one station
+inv = ev.open_inventory(store)                                     # or search the inventory...
+ev.open_lazy_datatree_parallel(store, paths=inv[inv.network == "IU"].path)  # ...and open what matches
+```
+
+* **Why one.** One inventory (`/meta`) to search, one place to keep
+  current, one history of commits and object versions, and readers that
+  never need to know which repository holds a station. Opening a group or
+  `paths=` reads only those leaves, so a large repository costs readers
+  nothing extra.
+* **Builds take turns.** There is one writer per branch, so builds of
+  different prefixes into the repository run one after another, not at the
+  same time (`--concurrency` still overlaps the reads within a build).
+  Every commit also rewrites `/meta`, so concurrent writers would conflict.
+* **Oldest first, per channel.** A channel's array starts at the first day
+  written for it, and days before that are skipped ("before the array
+  origin"). Build each network's history before keeping it current: build
+  `miniseed/IU/` (all years, oldest first) before adding last week, not the
+  other way round. Networks and stations don't constrain each other.
+* **Separate repositories still make sense** for things that must not mix:
+  a test build, a different archive, or a layout change that needs a
+  rebuild (build the new one next to the old, then switch readers).
+
 ## Station metadata (StationXML)
 
 The repository keeps only a few discovery fields per channel in `/meta` and
@@ -207,7 +251,7 @@ evb.refresh_metadata(repo, stations=[("IU", "ANMO")])
 ```
 
 ```bash
-refresh-icechunk-metadata --repo s3://my-bucket/iu.icechunk --region us-east-2
+refresh-icechunk-metadata --repo s3://my-bucket/earthscope.icechunk --region us-east-2
 ```
 
 * One `level=channel` request per station; it contains every station epoch.

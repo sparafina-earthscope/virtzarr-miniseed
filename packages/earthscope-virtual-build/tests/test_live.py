@@ -121,3 +121,20 @@ def test_find_time_tears_agrees_with_the_catalog(resolved, tmp_path):
         assert seg.entry.discontinuities == 0 and seg.entry.time_ordered
         _, net, sta, loc, band, inst, orient = source_id.replace("FDSN:", "_").split("_")
         assert find_time_tears(store, f"{net}/{sta}/{loc}.{band}{inst}{orient}").empty, source_id
+
+
+def test_find_timing_changes_agrees_with_the_catalog_times(resolved, anmo_tree, tmp_path):
+    """A day is irregular in find_timing_changes exactly when its catalog first/last times say so."""
+    from earthscope_virtual import find_timing_changes
+    from earthscope_virtual.conventions import timing_irregular
+
+    repo = local_repository(tmp_path / "repo", resolved.archive)
+    ingest(repo, resolved)
+    store = repo.readonly_session("main").store
+    for source_id in WHOLE_DAY_CHANNELS:
+        seg = next(s for s in resolved.segments if s.source_id == source_id)
+        _, net, sta, loc, band, inst, orient = source_id.replace("FDSN:", "_").split("_")
+        path = f"{net}/{sta}/{loc}.{band}{inst}{orient}"
+        dt = int(anmo_tree[path].ds.xindexes["time"].dt_ns)
+        changes = find_timing_changes(store, path)
+        assert bool(changes["irregular"].any()) == timing_irregular(seg.entry.start_ns, seg.entry.end_ns, dt), path
