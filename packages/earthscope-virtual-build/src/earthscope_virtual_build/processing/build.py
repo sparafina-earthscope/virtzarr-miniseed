@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
+from earthscope_virtual.conventions import ROOT_CONVENTIONS
 from virtualizarr.manifests import ManifestStore
 
 from ..parser.manifest import Manifest
@@ -139,8 +140,18 @@ def resolve_manifest(
 
 
 def root_attributes(resolved: ResolvedManifest) -> dict[str, Any]:
+    """The repository's root attributes: its layout, and ACDD discovery metadata."""
+    root = resolved.archive.root_url
     return {
-        "source": resolved.archive.root_url,
+        "Conventions": ROOT_CONVENTIONS,
+        "title": "Virtual Zarr references to station-day miniSEED waveforms",
+        "summary": (
+            "One group per channel, /<network>/<station>/<location>.<channel>, whose trace chunks are "
+            f"byte ranges in the miniSEED archive at {root}, one per UTC day, decoded on read by the "
+            "earthscope.mseed codec; open with the earthscope-virtual package for timestamps. The meta "
+            "group lists every channel. No miniSEED is copied."
+        ),
+        "source": root,
         "layout": "/<network>/<station>/<location>.<channel>",
         "inventory": "meta",
     }

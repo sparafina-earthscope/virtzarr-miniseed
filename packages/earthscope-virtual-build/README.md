@@ -214,7 +214,15 @@ refresh-icechunk-metadata --repo s3://my-bucket/iu.icechunk --region us-east-2
 * Each row's metadata columns are replaced **as a set** from the channel epoch
   in force at the channel's last sample, so epochs never mix.
   `metadata_as_of` records when they were fetched.
-* Ingest maintains only the data columns, so later ingests keep the metadata.
+* Each channel's `latitude`, `longitude` and `elevation` are also written to
+  its leaf group's attributes, with `station_metadata_as_of`; leaves whose
+  coordinates haven't changed are not rewritten.
+* Ingest maintains only the data columns, so later ingests keep the metadata
+  (in `/meta` and on the leaves).
+* Descriptive attributes added after a repository was built (the root's ACDD
+  attributes, `trace`'s `long_name` and `units`) are filled in by its next
+  ingest, for the channels that ingest touches; existing values are never
+  overwritten.
 * Unavailable or failing stations keep their values and are reported;
   channels missing from StationXML are cleared and reported; StationXML's
   nominal sample rate is checked against the arrays.

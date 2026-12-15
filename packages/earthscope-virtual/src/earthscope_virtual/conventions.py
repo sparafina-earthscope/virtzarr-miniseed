@@ -17,7 +17,18 @@ Layout: ``/<network>/<station>/<location>.<channel>`` leaf groups, each with
   or without a catalog value);
 * group attributes :data:`LEAF_T0_ATTR` (the first day's start plus the
   channel's default sampling offset) and :data:`LEAF_DT_ATTR` (sample
-  period);
+  period), and, once station metadata has been refreshed,
+  :data:`LEAF_LOCATION_ATTRS`: the channel's ``latitude`` (degrees north),
+  ``longitude`` (degrees east) and ``elevation`` (metres) from StationXML,
+  for the epoch in force at the channel's last sample, and
+  ``station_metadata_as_of`` (ISO-8601 UTC): when these values were
+  recorded. A later refresh that finds the same values leaves the leaf as it
+  is; ``/meta``'s ``metadata_as_of`` says when they were last checked. A
+  channel StationXML doesn't know has no coordinates. For finding data only:
+  query ``fdsnws-station`` for the epoch you process;
+* ``trace`` attributes ``long_name`` (``NET.STA.LOC.CHA samples``) and, for
+  integer traces, ``units`` (``counts``: raw digitizer counts, as stored in
+  miniSEED);
 
 plus a root ``meta`` group with one row per channel (see
 :mod:`earthscope_virtual.inventory`).
@@ -53,6 +64,11 @@ from typing import Any
 
 LEAF_T0_ATTR = "earthscope_t0_ns"
 LEAF_DT_ATTR = "earthscope_dt_ns"
+# Written by the StationXML refresh, not by ingest; absent until then.
+LEAF_LOCATION_ATTRS = ("latitude", "longitude", "elevation")
+LEAF_METADATA_AS_OF_ATTR = "station_metadata_as_of"
+# Discovery metadata at the root (ACDD-1.3: https://wiki.esipfed.org/ACDD).
+ROOT_CONVENTIONS = "ACDD-1.3"
 
 TIME_ATTRS: dict[str, Any] = {
     "units": "nanoseconds since 1970-01-01T00:00:00",

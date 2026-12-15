@@ -156,6 +156,18 @@ def leaf_attributes(spec: ChannelSpec, t0_ns: int) -> dict[str, Any]:
     return {LEAF_T0_ATTR: t0_ns, LEAF_DT_ATTR: spec.grid.dt_ns}
 
 
+def trace_description(spec: ChannelSpec) -> dict[str, str]:
+    """``trace``'s descriptive attributes: ``long_name``, and ``units`` for integer traces.
+
+    Integer encodings are raw digitizer counts; float ones may already be in
+    physical units, which only the channel's response says, so they get none.
+    """
+    description = {"long_name": f"{spec.network}.{spec.station}.{spec.location}.{spec.channel} samples"}
+    if np.issubdtype(np.dtype(spec.dtype), np.integer):
+        description["units"] = "counts"
+    return description
+
+
 def build_trace_array(
     spec: ChannelSpec,
     start: date,
@@ -186,8 +198,10 @@ def build_trace_array(
     # on read: they decode to float64 with NaN in gaps. Float traces already
     # hold NaN in gaps (the zarr fill value) and must not carry it: xarray
     # expects a float `_FillValue` attribute to be base64-encoded.
+    integer = np.issubdtype(np.dtype(spec.dtype), np.integer)
     attrs = {
-        **({"_FillValue": fill_value} if np.issubdtype(np.dtype(spec.dtype), np.integer) else {}),
+        **({"_FillValue": fill_value} if integer else {}),
+        **trace_description(spec),
         "sample_rate": spec.sample_rate,
         "fdsn_source_id": spec.source_id,
         "network": spec.network,

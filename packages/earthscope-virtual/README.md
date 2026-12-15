@@ -127,6 +127,17 @@ walk. Both accept any Zarr store built for this layout, not only Icechunk.
 * Leaf attributes `earthscope_t0_ns` (first day's start plus the default
   offset) and `earthscope_dt_ns` (sample period); see
   `earthscope_virtual.conventions`.
+* Once station metadata has been refreshed, leaf attributes `latitude`,
+  `longitude` (degrees) and `elevation` (metres) from StationXML, and
+  `station_metadata_as_of` (when they were recorded), so a leaf opened on its
+  own says where it is. Like `/meta`'s metadata columns, they are for
+  finding data; query `fdsnws-station` for the epoch you process.
+* `trace` attributes `long_name` (`NET.STA.LOC.CHA samples`) and, for integer
+  traces, `units: counts` (raw digitizer counts; float channels may already
+  be in physical units, so they carry none).
+* Root attributes follow [ACDD-1.3](https://wiki.esipfed.org/ACDD)
+  (`Conventions`, `title`, `summary`, `source`). Not CF: there is no stored
+  time coordinate (see [Why a custom opener](#why-a-custom-opener)).
 
 ### The inventory (`/meta`)
 

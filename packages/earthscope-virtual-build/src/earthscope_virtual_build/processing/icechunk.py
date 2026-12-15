@@ -61,6 +61,7 @@ from ..parser.arrays import (
     ChannelSpec,
     build_channel_group,
     day_catalog_values,
+    trace_description,
     day_times_values,
     group_channels,
 )
@@ -252,8 +253,11 @@ def write_resolved(
 
     store = session.store
     root = zarr.open_group(store, mode="a", zarr_format=3)
-    if not root.attrs:
-        root.attrs.update(root_attributes(resolved))
+    # Add what's missing (a repository built before an attribute existed gets
+    # it); never overwrite what's there.
+    missing = {k: v for k, v in root_attributes(resolved).items() if k not in root.attrs}
+    if missing:
+        root.attrs.update(missing)
     for series in series_list:
         _ingest_series(store, root, resolved, series, result)
     if update_inventory:
@@ -342,6 +346,7 @@ def _ingest_series(
     if inside:
         result.updated.append(spec.path)
     _write_trace_refs(store, spec.path, existing.first_day, inside + after, resolved)
+    _add_missing_trace_attrs(root, spec)
     if existing.per_day:
         n_days = max(existing.n_days, (resolved.end - existing.first_day).days + 1)
         _write_days(store, root, spec, existing.first_day, n_days, inside + after, result)
@@ -409,6 +414,14 @@ def _write_days(
         start, end = segment.entry.start_ns, segment.entry.end_ns
         if start is not None and end is not None and timing_irregular(start, end, spec.grid.dt_ns):
             result.timing_irregular.append((spec.path, segment.day))
+
+
+def _add_missing_trace_attrs(root: zarr.Group, spec: ChannelSpec) -> None:
+    """Give a leaf built before an attribute existed its ``trace`` description; never overwrite."""
+    trace = root[f"{spec.path}/trace"]
+    missing = {k: v for k, v in trace_description(spec).items() if k not in trace.attrs}
+    if missing:
+        trace.attrs.update(missing)
 
 
 def _day_table(

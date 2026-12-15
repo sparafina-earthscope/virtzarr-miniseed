@@ -6,9 +6,13 @@ source of truth. A refresh replaces each selected row's metadata columns as
 a set, for the channel epoch in force at that channel's last sample, and
 commits once; Icechunk history records what changed.
 
-It never touches the data. It also cross-checks StationXML's nominal sample
-rate against the rate stored in each array (taken from the miniSEED records)
-and reports mismatches.
+It never touches the data. Besides ``/meta``, it records each channel's
+coordinates on its leaf group (``latitude``, ``longitude``, ``elevation`` and
+``station_metadata_as_of``; see :mod:`earthscope_virtual.conventions`), so a
+leaf opened on its own says where it is; only leaves whose values changed
+are rewritten. It also cross-checks StationXML's nominal sample rate against
+the rate stored in each array (taken from the miniSEED records) and reports
+mismatches.
 """
 
 from __future__ import annotations
@@ -19,9 +23,13 @@ import time
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 
+from datetime import datetime, timezone
+from typing import Any
+
 import icechunk as ic
 import zarr
 
+from earthscope_virtual.conventions import LEAF_LOCATION_ATTRS, LEAF_METADATA_AS_OF_ATTR
 from earthscope_virtual.inventory import InventoryRow, read_inventory, write_inventory
 
 from ..parser.stationxml import StationXMLClient, fetch_documents
@@ -99,6 +107,7 @@ def refresh_metadata(
         if not _same_metadata(row, updated):
             result.changed += 1
         rows[row.path] = updated
+        _set_location_attrs(root, updated)
 
     result.stations = len(keys)
     result.channels = len(selected)
@@ -121,6 +130,31 @@ def refresh_metadata(
     )
     logger.info(result.summary())
     return result
+
+
+def _set_location_attrs(root: zarr.Group, row: InventoryRow) -> None:
+    """Record ``row``'s coordinates on its leaf group; unknown ones are removed. Unchanged leaves are not rewritten."""
+    try:
+        leaf = root[row.path]
+    except KeyError:
+        return
+    if not isinstance(leaf, zarr.Group):
+        return
+    attrs = dict(leaf.attrs)
+    wanted: dict[str, Any] = {
+        name: float(getattr(row, name)) for name in LEAF_LOCATION_ATTRS if not math.isnan(getattr(row, name))
+    }
+    known = {name: attrs[name] for name in LEAF_LOCATION_ATTRS if name in attrs}
+    if wanted == known and LEAF_METADATA_AS_OF_ATTR in attrs:
+        return  # same place: keep the leaf (and when its values were first seen) as it is
+    for name in LEAF_LOCATION_ATTRS:
+        attrs.pop(name, None)
+    attrs.update(wanted)
+    assert row.metadata_as_of_ns is not None
+    attrs[LEAF_METADATA_AS_OF_ATTR] = (
+        datetime.fromtimestamp(row.metadata_as_of_ns / 1e9, tz=timezone.utc).isoformat(timespec="seconds")
+    )
+    leaf.attrs.put(attrs)
 
 
 def _same_metadata(a: InventoryRow, b: InventoryRow) -> bool:

@@ -533,6 +533,54 @@ def test_float_channels_ingest_and_open(repo, local_archive, trace_dtype):
     store = repo.readonly_session("main").store
     trace = open_lazy_datatree_parallel(store, trace_dtype=trace_dtype)["UW/FLT/.LDO"]["trace"]
     assert "_FillValue" not in trace.attrs
+    assert trace.attrs["long_name"] == "UW.FLT..LDO samples" and "units" not in trace.attrs  # not necessarily counts
     values = trace.values
     assert np.isnan(values[:3_600]).all()  # the gap before 01:00
     np.testing.assert_allclose(values[3_600:7_200], samples, rtol=1e-6)
+
+
+def test_trace_attributes_describe_the_samples(repo, local_archive):
+    _populate(local_archive, [D1], stations=("AAA",))
+    ingest(repo, _resolve(local_archive, D1, D1))
+    attrs = _open(repo)["UW/AAA/00.LHZ"]["trace"].attrs
+    assert attrs["long_name"] == "UW.AAA.00.LHZ samples"
+    assert attrs["units"] == "counts"
+
+
+def test_root_attributes_follow_acdd(repo, local_archive):
+    _populate(local_archive, [D1], stations=("AAA",))
+    ingest(repo, _resolve(local_archive, D1, D1))
+    attrs = zarr.open_group(repo.readonly_session("main").store, mode="r").attrs
+    assert attrs["Conventions"] == "ACDD-1.3"
+    assert attrs["title"] and local_archive.archive.root_url in attrs["summary"]
+    assert attrs["source"] == local_archive.archive.root_url and attrs["inventory"] == "meta"
+
+
+def test_root_attributes_missing_from_an_older_repository_are_added(repo, local_archive):
+    _populate(local_archive, [D1, D2], stations=("AAA",))
+    ingest(repo, _resolve(local_archive, D1, D1))
+    session = repo.writable_session("main")
+    root = zarr.open_group(session.store, mode="a")
+    root.attrs.put({"source": "kept as it was", "layout": "/<network>/<station>/<location>.<channel>"})
+    session.commit("as an older build left it")
+
+    ingest(repo, _resolve(local_archive, D2, D2))
+    attrs = zarr.open_group(repo.readonly_session("main").store, mode="r").attrs
+    assert attrs["Conventions"] == "ACDD-1.3" and attrs["inventory"] == "meta"
+    assert attrs["source"] == "kept as it was"  # existing values are never overwritten
+
+
+def test_older_leaves_get_the_trace_description_on_their_next_ingest(repo, local_archive):
+    _populate(local_archive, [D1, D2], stations=("AAA",))
+    ingest(repo, _resolve(local_archive, D1, D1))
+    session = repo.writable_session("main")
+    trace = zarr.open_group(session.store, mode="a")["UW/AAA/00.LHZ/trace"]
+    attrs = dict(trace.attrs)
+    del attrs["long_name"], attrs["units"]
+    attrs["sample_rate"] = 1.0
+    trace.attrs.put(attrs)  # as an older build left it
+    session.commit("older leaf")
+
+    ingest(repo, _resolve(local_archive, D2, D2))
+    attrs = _open(repo)["UW/AAA/00.LHZ"]["trace"].attrs
+    assert (attrs["long_name"], attrs["units"]) == ("UW.AAA.00.LHZ samples", "counts")

@@ -172,6 +172,7 @@ def test_ingest_writes_no_station_metadata(repo):
     tree = open_lazy_datatree(repo.readonly_session("main").store)
     assert "site" not in tree["IU/ANMO"].attrs
     assert "sensor" not in tree["IU/ANMO/00.BHZ"]["trace"].attrs
+    assert "latitude" not in tree["IU/ANMO/00.BHZ"].attrs  # only a refresh writes coordinates
 
 
 def test_refresh_fills_inventory_and_commits(repo, httpx_mock):
@@ -198,6 +199,8 @@ def test_ingest_after_refresh_keeps_metadata(repo, local_archive, httpx_mock):
     row = _inventory(repo).loc["IU/ANMO/00.BHZ"]
     assert row["sensor"] == "Streckeisen STS-6A VBB Seismometer"
     assert row["end"].date() == later
+    leaf = open_lazy_datatree(repo.readonly_session("main").store)["IU/ANMO/00.BHZ"]
+    assert math.isclose(leaf.attrs["latitude"], 34.94591)  # the append kept the leaf's coordinates
 
 
 def test_refresh_applies_revisions_as_a_set(repo, httpx_mock):
@@ -272,3 +275,43 @@ def test_point_box_wkb():
     assert struct.unpack_from("<BIII", wkb) == (1, 3, 1, 5)
     assert struct.unpack_from("<dd", wkb, 13) == (-122.5, 46.25)
     assert struct.unpack("<BII", _point_box_wkb(float("nan"), 1.0)) == (1, 3, 0)
+
+
+def test_refresh_records_coordinates_on_each_leaf(repo, httpx_mock):
+    httpx_mock.add_response(url=STATION_URL_RE, content=ANMO_XML)
+    refresh_metadata(repo)
+    tree = open_lazy_datatree(repo.readonly_session("main").store)
+    for path in ("IU/ANMO/00.BHZ", "IU/ANMO/00.LHZ"):
+        attrs = tree[path].attrs
+        assert math.isclose(attrs["latitude"], 34.94591) and math.isclose(attrs["longitude"], -106.4572)
+        assert math.isclose(attrs["elevation"], 1632.7)
+        assert pd.Timestamp(attrs["station_metadata_as_of"]).tzinfo is not None
+    assert math.isclose(tree["IU/ANMO/00.BHZ"].ds.attrs["latitude"], 34.94591)  # and on the opened dataset
+
+
+def test_refresh_rewrites_a_leaf_only_when_its_coordinates_change(repo, httpx_mock):
+    def leaf_attrs():
+        return dict(zarr.open_group(repo.readonly_session("main").store, mode="r")["IU/ANMO/00.BHZ"].attrs)
+
+    httpx_mock.add_response(url=STATION_URL_RE, content=ANMO_XML)
+    refresh_metadata(repo)
+    first = leaf_attrs()
+    httpx_mock.add_response(url=STATION_URL_RE, content=ANMO_XML)
+    refresh_metadata(repo)
+    assert leaf_attrs() == first  # same coordinates: untouched, recorded time and all
+
+    moved = ANMO_XML.replace(b"34.94591", b"34.95")
+    httpx_mock.add_response(url=STATION_URL_RE, content=moved)
+    refresh_metadata(repo)
+    assert leaf_attrs()["latitude"] == 34.95
+    assert leaf_attrs()["station_metadata_as_of"] >= first["station_metadata_as_of"]
+
+
+def test_refresh_leaves_no_coordinates_on_channels_stationxml_lacks(local_archive, tmp_path, httpx_mock):
+    local_archive.write("IU", "ANMO", DAY, [Trace("77", "HHZ", "00:00:00", 100.0, np.arange(500, dtype=np.int32))])
+    repo = local_repository(tmp_path / "repo", local_archive.archive)
+    ingest(repo, resolve_manifest(local_archive.manifest(DAY, DAY), local_archive.archive))
+    httpx_mock.add_response(url=STATION_URL_RE, content=ANMO_XML)
+    refresh_metadata(repo)
+    attrs = zarr.open_group(repo.readonly_session("main").store, mode="r")["IU/ANMO/77.HHZ"].attrs
+    assert "latitude" not in attrs and "station_metadata_as_of" in attrs  # checked, and unknown
