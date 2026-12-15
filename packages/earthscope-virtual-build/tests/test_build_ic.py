@@ -393,3 +393,72 @@ def test_cli_rejects_dates_outside_prefix_year(prefix, start, end, ok, capsys):
         with pytest.raises(SystemExit):
             cli.parse_args(argv)
         assert "outside the prefix's year" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------------------
+# a channel that changes sample rate partway through a batch
+# ---------------------------------------------------------------------------
+
+RATE_DAYS = [date(2024, 3, 1), date(2024, 3, 2), date(2024, 3, 3), date(2024, 3, 4)]
+
+
+@pytest.fixture
+def rate_change(local_archive, tmp_path):
+    """UW.DDD.BHZ at 20 Hz for two days, then 40 Hz, all inside one month batch."""
+    from evb_testing import Trace
+
+    rng = np.random.default_rng(1)
+    for day, rate in zip(RATE_DAYS, (20.0, 20.0, 40.0, 40.0)):
+        local_archive.write("UW", "DDD", day, [Trace("", "BHZ", "00:00:00", rate, rng.integers(1, 9, 500, dtype=np.int32))])
+    return local_archive, local_repository(tmp_path / "rate-repo", local_archive.archive)
+
+
+def _day_values(repo, day):
+    leaf = open_lazy_datatree(repo.readonly_session("main").store)["UW/DDD/.BHZ"]
+    i = (day - RATE_DAYS[0]).days * 20 * 86400
+    return leaf["trace"].isel(time=slice(i, i + 500)).values
+
+
+def test_build_skips_days_after_a_rate_change(rate_change):
+    archive, repo = rate_change
+    report = _builder(repo, LocalManifests(archive), archive).run()
+    assert sum(n for reason, n in report.skipped.items() if reason.startswith("sample rate/dtype changed")) == 2
+    assert not np.isnan(_day_values(repo, RATE_DAYS[1])).any()
+    assert np.isnan(_day_values(repo, RATE_DAYS[2])).all()  # skipped: a missing chunk, not 40 Hz data on a 20 Hz grid
+
+
+def test_build_with_verify_first_stores_the_change_but_reads_fail_loudly(rate_change):
+    from earthscope_virtual.codecs import MseedLayoutError
+
+    archive, repo = rate_change
+    report = _builder(repo, LocalManifests(archive), archive, verify="first").run()
+    assert not any(reason.startswith("sample rate/dtype changed") for reason in report.skipped)
+    assert not np.isnan(_day_values(repo, RATE_DAYS[1])).any()
+    with pytest.raises(MseedLayoutError, match="sample rate is 40 Hz, but the array holds 20 Hz"):
+        _day_values(repo, RATE_DAYS[2])
+
+
+@pytest.mark.parametrize(("argv", "expected"), [([], "ends"), (["--verify", "every"], "every")])
+def test_cli_verify_reaches_the_builder(argv, expected, tmp_path, monkeypatch):
+    from build_ic import cli
+
+    seen = {}
+
+    class Capture:
+        def __init__(self, repo, manifests, config, **kwargs):
+            seen["verify"] = config.verify
+
+        def run(self):
+            raise SystemExit(0)
+
+    monkeypatch.setattr(cli, "IcechunkBuilder", Capture)
+    with pytest.raises(SystemExit):
+        cli.main(["miniseed/UW/2024", "--repo", str(tmp_path / "r"), "--no-stationxml", *argv])
+    assert seen == {"verify": expected}
+
+
+def test_cli_rejects_unknown_verify_mode():
+    from build_ic import cli
+
+    with pytest.raises(SystemExit):
+        cli.parse_args(["miniseed/UW/2024", "--repo", "unused", "--verify", "some"])

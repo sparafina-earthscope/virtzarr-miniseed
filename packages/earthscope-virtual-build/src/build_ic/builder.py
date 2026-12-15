@@ -4,9 +4,13 @@ Operational pattern
 -------------------
 * **Unit of work.** One :class:`~build_ic.listing.Batch` (a station over a
   calendar month by default) = one catalog lookup per station-day (see
-  :class:`~build_ic.manifests.CatalogManifests`) + one first-record peek per
-  channel + one write. Writes stay coarse because each has a fixed
-  per-channel cost.
+  :class:`~build_ic.manifests.CatalogManifests`) + first-record peeks + one
+  write. Writes stay coarse because each has a fixed per-channel cost.
+* **Peeks.** With ``verify="ends"`` (default), each channel's first and last
+  day in the batch are peeked for sample rate and encoding; if they disagree,
+  every day of that channel is, so a change partway through the batch skips
+  the days that no longer fit instead of storing them on the wrong grid.
+  ``"first"`` peeks only the first day; ``"every"`` peeks every channel-day.
 * **Pipelining.** Up to ``concurrency`` batches are resolved at once on worker
   threads (I/O-bound: the catalog requests and peeks), while the main thread
   writes them into a single Icechunk session *in order*. Order matters:
@@ -57,7 +61,7 @@ import icechunk as ic
 import zarr
 
 from earthscope_virtual.inventory import InventoryRow, merge_rows, read_inventory
-from earthscope_virtual_build.parser import Manifest, ManifestEntry, StationXMLClient
+from earthscope_virtual_build.parser import Manifest, ManifestEntry, StationXMLClient, Verify
 from earthscope_virtual_build.processing import (
     MetadataRefreshResult,
     OpenDataArchive,
@@ -89,6 +93,7 @@ class BuildConfig:
     commit_minutes: float = 10.0
     concurrency: int = 4  # batches resolved in parallel
     peek_workers: int = 8  # first-record peeks in parallel, per batch
+    verify: Verify = "ends"  # channel-days peeked: "first", "ends" or "every" (see resolve_segments)
     resume: bool = True
     record_versions: bool = True
 
@@ -228,7 +233,9 @@ class IcechunkBuilder:
             else:
                 kept.append(entry)
         scoped = Manifest(entries=tuple(kept), start=batch.start, end=batch.end, rejected=manifest.rejected)
-        resolved = resolve_manifest(scoped, self.archive, max_workers=self.config.peek_workers)
+        resolved = resolve_manifest(
+            scoped, self.archive, verify=self.config.verify, max_workers=self.config.peek_workers
+        )
         unindexed = [url for url in listed if url not in indexed]
         return _ResolvedBatch(batch, resolved, unindexed, mismatched)
 

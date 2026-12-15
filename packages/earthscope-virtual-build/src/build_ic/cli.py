@@ -32,6 +32,7 @@ from urllib.parse import urlparse
 import icechunk as ic
 
 from earthscope_virtual_build.parser import DEFAULT_CATALOG_URL, CatalogClient, StationXMLClient
+from earthscope_virtual_build.parser.segments import DEFAULT_VERIFY, VERIFY_MODES
 from earthscope_virtual_build.parser.stationxml import DEFAULT_STATION_BASE_URL
 from earthscope_virtual_build.processing import OpenDataArchive, open_or_create_repository, refresh_metadata
 
@@ -82,6 +83,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                    help="batches resolved in parallel (their catalog requests still obey "
                    "--max-catalog-requests)")
     p.add_argument("--peek-workers", type=int, default=8, help="first-record reads in parallel per batch")
+    p.add_argument("--verify", choices=VERIFY_MODES, default=DEFAULT_VERIFY,
+                   help="channel-days whose first record is read for sample rate and encoding: "
+                        "each channel's first day in a batch, its first and last day (and every "
+                        "day if they differ), or every day")
     p.add_argument("--no-resume", dest="resume", action="store_false",
                    help="ignore the checkpoint of an unfinished build of this prefix")
     p.add_argument("--no-record-versions", dest="record_versions", action="store_false",
@@ -163,6 +168,7 @@ def main(argv: list[str] | None = None) -> int:
         commit_minutes=args.commit_minutes,
         concurrency=args.concurrency,
         peek_workers=args.peek_workers,
+        verify=args.verify,
         resume=args.resume,
         record_versions=args.record_versions,
     )

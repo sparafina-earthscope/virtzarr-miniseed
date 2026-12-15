@@ -108,10 +108,24 @@ be appended to; rebuild.
 | channel not yet in the repo | created, starting at the manifest's first day |
 | sample rate or dtype differs from the stored array | reported in `result.skipped` |
 
-By default each channel's properties are read from its earliest day in the
-manifest; `verify_every_day=True` on `resolve_manifest` peeks every
-channel-day. `resolve_manifest` accepts any `concurrent.futures.Executor` for
-the peeks.
+A channel's sample rate and encoding are not in the catalog; they come from
+reading the first record of a channel-day (a *peek*). `verify` on
+`resolve_manifest` (and `--verify` on `build-icechunk`) picks which days are
+peeked:
+
+| `verify` | Peeks | Catches |
+| --- | --- | --- |
+| `"first"` | each channel's earliest day | nothing: later days are assumed to match |
+| `"ends"` (default) | its earliest and latest day; every day if those disagree or a peek fails | a change that persists to the end of the window |
+| `"every"` | every channel-day | any change |
+
+Days that are not peeked take the earliest day's properties. Days that no
+longer match the channel's array are reported in `result.skipped` rather than
+written. A change that `"ends"` misses (one undone before the window ends) is
+still never decoded onto the wrong grid: the trace codec raises
+`MseedLayoutError` for that day instead (see the `earthscope-virtual`
+README). `verify_every_day=True` is the older spelling of `verify="every"`.
+`resolve_manifest` accepts any `concurrent.futures.Executor` for the peeks.
 
 Data reaches the bucket about two days after the facility receives it, and
 the bucket publishes object-created notifications on SNS
@@ -143,7 +157,9 @@ build-icechunk miniseed/IU/2025 --station ANMO --start 2025-01-08 --end 2025-01-
 `--start`/`--end` narrow it (dates outside a year prefix are rejected).
 
 * **Batches.** One station over one calendar month (`--span year` for fewer,
-  larger writes) is one write, plus one first-record read per channel.
+  larger writes) is one write, plus two first-record reads per channel (its
+  first and last day in the batch; every day if they disagree; see
+  `--verify`).
 * **Catalog requests.** One per station-day (plus a `HEAD` of the public
   object), with at most `--max-catalog-requests` (1) in flight across the
   whole build. A request backing off after a 429/5xx keeps its slot.

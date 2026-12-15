@@ -23,8 +23,10 @@ from ..parser.manifest import Manifest
 from ..parser.parser import build_store
 from ..parser.segments import (
     DEFAULT_MAX_WORKERS,
+    DEFAULT_VERIFY,
     ChannelSegment,
     SkippedChannel,
+    Verify,
     resolve_segments,
 )
 from .archive import OpenDataArchive
@@ -86,6 +88,7 @@ def resolve_manifest(
     manifest: Manifest,
     archive: OpenDataArchive | None = None,
     *,
+    verify: Verify = DEFAULT_VERIFY,
     verify_every_day: bool = False,
     executor: Executor | None = None,
     max_workers: int = DEFAULT_MAX_WORKERS,
@@ -97,9 +100,13 @@ def resolve_manifest(
     archive
         Where the entries' object URLs live. Defaults to
         the public open-data bucket. Entries outside it are skipped.
+    verify
+        Which channel-days to peek for sample rate and encoding: ``"first"``
+        (each channel's earliest day), ``"ends"`` (default: its earliest and
+        latest day, and every day if those disagree) or ``"every"``. See
+        :mod:`earthscope_virtual_build.parser.segments`.
     verify_every_day
-        Peek every channel-day rather than each channel's earliest day; slower,
-        but detects sample-rate or encoding changes within the window.
+        Older spelling of ``verify="every"``.
     executor
         Any :class:`concurrent.futures.Executor` for the peeks; defaults to a
         thread pool of ``max_workers``.
@@ -120,6 +127,7 @@ def resolve_manifest(
     segments, skipped = resolve_segments(
         inside,
         archive.registry(),
+        verify=verify,
         verify_every_day=verify_every_day,
         executor=executor,
         max_workers=max_workers,
