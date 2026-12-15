@@ -262,6 +262,15 @@ codec places each segment at the slot nearest its start on the day's grid:
   (`timing_irregular_days`).
 * **Overlaps** map both segments to the same slots; the one decoded later
   wins.
+* **A different sample rate or sample type** (e.g. a channel switched from 40
+  to 100 Hz, or from integer to float encoding, after its array was laid out)
+  cannot be placed on the grid. The codec raises
+  `earthscope_virtual.MseedLayoutError` naming the channel and the first
+  record that doesn't fit, rather than return misplaced or silently cast
+  samples. Builds skip such days by default, so this only happens for
+  changes a build's checks missed: arrays built with `verify="first"` or by
+  earlier versions, or a change undone within one batch (see
+  `verify` in the `earthscope-virtual-build` README).
 
 Gaps are not recorded separately (`day_times` holds only first/last samples
 and hour marks); find them with `trace.isnull()` on the data you load.

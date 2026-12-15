@@ -12,7 +12,7 @@ from zarr.core.buffer.cpu import buffer_prototype
 from zarr.core.dtype import parse_data_type
 from zarr.registry import get_codec_class
 
-from earthscope_virtual.codecs import MseedCodec, SyntheticTimeCodec
+from earthscope_virtual.codecs import MseedCodec, MseedLayoutError, SyntheticTimeCodec
 
 from ev_testing import interleave_records
 
@@ -478,3 +478,47 @@ def test_codec_offset_config_roundtrip():
     assert MseedCodec.from_dict(codec.to_dict()) == codec
     assert "time_offset_ns" not in MseedCodec().to_dict()["configuration"]  # old metadata unchanged
     assert MseedCodec.from_dict({"name": "earthscope.mseed", "configuration": {}}).time_offset_ns == 0
+
+
+# ---------------------------------------------------------------------------
+# layout checks: records whose rate or sample type differs from the array's
+# ---------------------------------------------------------------------------
+
+
+def test_codec_rejects_records_at_a_different_sample_rate(synth_mseed):
+    """A channel that switched rates after the array was laid out fails loudly, not misplaced."""
+    raw = synth_mseed(np.arange(1, 1001, dtype=np.int32), starttime_str="2024-10-02T00:00:00Z", samprate=100.0)
+    with pytest.raises(MseedLayoutError, match=r"sample rate is 100 Hz, but the array holds 40 Hz"):
+        decode(MseedCodec(fill_value=INT32_FILL), raw, utc_day_chunk_spec(40.0))
+
+
+def test_codec_rejects_a_rate_change_partway_through_the_day(synth_mseed):
+    before = synth_mseed(np.arange(1, 1001, dtype=np.int32), starttime_str="2024-10-02T00:00:00Z", samprate=40.0)
+    after = synth_mseed(np.arange(1, 1001, dtype=np.int32), starttime_str="2024-10-02T12:00:00Z", samprate=100.0)
+    with pytest.raises(MseedLayoutError, match="2024-10-02T12:00:00"):
+        decode(MseedCodec(fill_value=INT32_FILL), before + after, utc_day_chunk_spec(40.0))
+
+
+def test_codec_accepts_rates_within_libmseed_tolerance(synth_mseed):
+    samples = np.arange(1, 1001, dtype=np.int32)
+    raw = synth_mseed(samples, starttime_str="2024-10-02T00:00:00Z", samprate=100.0 * (1 + 5e-5))
+    decoded = decode(MseedCodec(fill_value=INT32_FILL), raw, utc_day_chunk_spec(100.0))
+    np.testing.assert_array_equal(decoded[: samples.size], samples)
+
+
+def test_codec_rejects_records_of_a_different_sample_type(synth_mseed):
+    """Float records in an int32 array would otherwise be cast silently."""
+    raw = synth_mseed(np.arange(200, dtype=np.float32) * 0.5, starttime_str="2024-10-02T00:00:00Z")
+    with pytest.raises(MseedLayoutError, match="samples decode as float32, but the array holds int32"):
+        decode(MseedCodec(fill_value=INT32_FILL), raw, utc_day_chunk_spec(100.0))
+
+
+def test_codec_layout_check_ignores_other_channels(synth_mseed):
+    """Another channel at another rate inside the byte range is filtered out before the check."""
+    z = np.arange(1, 1001, dtype=np.int32)
+    lhz = synth_mseed(np.arange(1, 101, dtype=np.int32), sourceid="FDSN:XX_TEST__L_H_Z",
+                      starttime_str="2024-10-02T00:00:00Z", samprate=1.0)
+    hhz = synth_mseed(z, sourceid="FDSN:XX_TEST__H_H_Z", starttime_str="2024-10-02T00:00:00Z")
+    codec = MseedCodec(source_id="FDSN:XX_TEST__H_H_Z", fill_value=INT32_FILL)
+    decoded = decode(codec, interleave_records(hhz, lhz), utc_day_chunk_spec(100.0))
+    np.testing.assert_array_equal(decoded[: z.size], z)

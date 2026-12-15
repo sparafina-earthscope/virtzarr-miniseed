@@ -20,6 +20,13 @@ from its earliest sample (the same sample the catalog reports as
 the channel-day's start, so readers can compute it without decoding); with
 ``"fixed"`` (arrays written before per-day origins) it is ``time_offset_ns``
 for every chunk. Residual jitter is rounded to the nearest grid point.
+
+The chunk's shape and ``chunk_duration_seconds`` fix the sample rate the
+array was built for, and its dtype fixes the sample type. Records that
+disagree (e.g. a channel switched from 40 to 100 Hz, or from integer to float
+encoding, after the array was laid out) cannot be placed on the grid, so the
+codec raises :class:`MseedLayoutError` rather than return misplaced or
+silently cast samples.
 """
 
 from __future__ import annotations
@@ -46,6 +53,13 @@ if TYPE_CHECKING:
 CODEC_NAME = "earthscope.mseed"
 DEFAULT_CHUNK_DURATION_SECONDS = 86400
 TIME_ORIGINS = ("fixed", "first_sample")
+# Relative difference within which a record's sample rate counts as the
+# array's: libmseed's own tolerance for joining records into one segment.
+SAMPLE_RATE_RTOL = 1e-4
+
+
+class MseedLayoutError(ValueError):
+    """A chunk's records don't fit its array: a different sample rate or sample type."""
 
 
 def _parse_fill_value(value: Any) -> Any:
@@ -172,6 +186,7 @@ class MseedCodec(ArrayBytesCodec):
                     if seg.samplecnt > 0 and seg.samprate > 0
                 ]
                 if segments:
+                    _check_layout(segments, chunk_spec.shape[0], self.chunk_duration_seconds, np_dtype, self.source_id)
                     chunk_ns = self.chunk_duration_seconds * 1_000_000_000
                     _place_segments(array, segments, _anchor(segments, chunk_ns, self._offset(segments)))
         return chunk_spec.prototype.nd_buffer.from_ndarray_like(array)
@@ -185,6 +200,28 @@ class MseedCodec(ArrayBytesCodec):
 
 
 _Segment = tuple[int, int, float, np.ndarray]
+
+
+def _check_layout(
+    segments: list[_Segment], chunk_length: int, duration_s: int, dtype: np.dtype, source_id: str | None
+) -> None:
+    """Raise :class:`MseedLayoutError` if any segment's rate or sample type differs from the array's."""
+    expected_rate = chunk_length / duration_s
+    for start_ns, _, sample_rate, samples in segments:
+        where = f"{source_id or 'records'} at {np.datetime64(start_ns, 'ns')}"
+        if abs(sample_rate - expected_rate) > SAMPLE_RATE_RTOL * expected_rate:
+            raise MseedLayoutError(
+                f"{where}: sample rate is {sample_rate:g} Hz, but the array holds "
+                f"{expected_rate:g} Hz ({chunk_length} samples per {duration_s} s). "
+                "The channel's sample rate changed after the array was laid out; "
+                "re-ingest these days into a separate array."
+            )
+        if samples.dtype != dtype:
+            raise MseedLayoutError(
+                f"{where}: samples decode as {samples.dtype}, but the array holds {dtype}. "
+                "The channel's encoding changed after the array was laid out; "
+                "re-ingest these days into a separate array."
+            )
 
 
 def _anchor(segments: list[_Segment], chunk_ns: int, offset_ns: int = 0) -> int:

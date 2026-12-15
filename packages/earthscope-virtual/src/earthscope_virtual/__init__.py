@@ -14,7 +14,7 @@
 Building datasets is a separate, internal package (``earthscope-virtual-build``).
 """
 
-from .codecs import MseedCodec, SyntheticTimeCodec
+from .codecs import MseedCodec, MseedLayoutError, SyntheticTimeCodec
 from .inventory import export_inventory, open_inventory
 from .reader import (
     ChunkedTimeIndex,
@@ -31,6 +31,7 @@ from .stations import fetch_station_metadata
 __all__ = [
     "ChunkedTimeIndex",
     "MseedCodec",
+    "MseedLayoutError",
     "RegularTimeIndex",
     "SyntheticTimeCodec",
     "export_inventory",
