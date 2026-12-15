@@ -1,0 +1,28 @@
+[project]
+name = "earthscope-virtual"
+version = "0.3.0"
+description = "Read virtual Zarr / Icechunk datasets over EarthScope's station-day miniSEED archive"
+readme = "README.md"
+authors = [
+    { name = "rgaffney", email = "rowan.gaffney@earthscope.org" }
+]
+requires-python = ">=3.12"
+# Reading only: building datasets is the separate earthscope-virtual-build package.
+dependencies = [
+    "dask>=2026.8.0",
+    "httpx>=0.28.1",
+    "icechunk>=2.3.1",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pymseed>=1.0.1",
+    "xarray>=2026.9.0",
+    "zarr>=3.4.2",
+]
+
+[project.entry-points."zarr.codecs"]
+"earthscope.mseed" = "earthscope_virtual.codecs:MseedCodec"
+"earthscope.synthetic_time" = "earthscope_virtual.codecs:SyntheticTimeCodec"
+
+[build-system]
+requires = ["uv_build>=0.11.3,<0.12.0"]
+build-backend = "uv_build"

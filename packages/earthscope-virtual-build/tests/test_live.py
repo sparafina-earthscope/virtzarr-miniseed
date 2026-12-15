@@ -1,0 +1,70 @@
+"""End-to-end checks against the public open-data bucket. Run with ``pytest -m network``.
+
+Uses the saved IU.ANMO catalog content, so only the S3 bucket is contacted
+(anonymously), never the catalog API.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import obstore as obs
+import pytest
+from pymseed import MS3Record
+
+from earthscope_virtual import open_lazy_datatree
+from earthscope_virtual_build import OpenDataArchive, ingest, local_repository, resolve_manifest
+
+from evb_testing import anmo_catalog
+
+pytestmark = pytest.mark.network
+
+
+@pytest.fixture(scope="module")
+def resolved():
+    return resolve_manifest(anmo_catalog(), OpenDataArchive())
+
+
+def test_resolve_peeks_every_channel(resolved):
+    assert len(resolved.segments) + len(resolved.skipped) == 39
+    lhz = next(s for s in resolved.segments if s.source_id == "FDSN:IU_ANMO_00_L_H_Z")
+    assert lhz.properties.sample_rate == 1.0
+    # Only skips should be channels that genuinely can't sit on the day grid.
+    for skip in resolved.skipped:
+        assert "peek failed" not in skip.reason, skip
+
+
+def test_icechunk_round_trip_matches_direct_decode(resolved, tmp_path):
+    archive = resolved.archive
+    result = ingest(local_repository(tmp_path / "repo", archive), resolved)
+    assert "IU/ANMO/00.BHZ" in result.created
+
+    repo = local_repository(tmp_path / "repo", archive)
+    leaf = open_lazy_datatree(repo.readonly_session("main").store)["IU/ANMO/00.BHZ"]
+    trace, index = leaf["trace"], leaf.ds.xindexes["time"]
+
+    seg = next(s for s in resolved.segments if s.source_id == "FDSN:IU_ANMO_00_B_H_Z" )
+    store, path = archive.registry().resolve(seg.url)
+    data = obs.get_range(store, str(path), start=seg.offset, length=seg.length)
+    records = [
+        (r.starttime, r.np_datasamples.copy())
+        for r in MS3Record.from_buffer(memoryview(data), unpack_data=True)
+    ]
+    start_ns, first = records[1]  # a record wholly inside the day
+    # The grid carries the channel's sampling offset, so the record starts exactly on a slot.
+    assert (start_ns - index.t0_ns) % index.dt_ns == 0
+    i = (start_ns - index.t0_ns) // index.dt_ns
+    np.testing.assert_array_equal(trace.isel(time=slice(i, i + first.size)).values, first)
+
+
+def test_wrong_etag_is_refused(resolved, tmp_path):
+    """Refs are pinned to the object's ETag: a mismatched ETag must make reads fail."""
+    import dataclasses
+
+    seg = next(s for s in resolved.segments if s.source_id == "FDSN:IU_ANMO_00_L_H_Z")
+    bad = dataclasses.replace(seg, entry=dataclasses.replace(seg.entry, etag="0" * 32))
+    tampered = dataclasses.replace(resolved, segments=[bad])
+    repo = local_repository(tmp_path / "repo", resolved.archive)
+    ingest(repo, tampered)
+    trace = open_lazy_datatree(repo.readonly_session("main").store)["IU/ANMO/00.LHZ"]["trace"]
+    with pytest.raises(Exception, match="checksum"):
+        trace.values

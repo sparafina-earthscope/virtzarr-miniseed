@@ -1,0 +1,45 @@
+# Workspace root (not published). The two packages are published separately:
+#
+#   packages/earthscope-virtual        public: codecs + reader (what users install)
+#   packages/earthscope-virtual-build  internal: manifest parser, ingest, build-icechunk
+#
+# `uv sync` here installs both (editable) plus the dev tools; `uv run pytest`
+# runs both test suites.
+[project]
+name = "virtzarr-miniseed-workspace"
+version = "0"
+requires-python = ">=3.12"
+dependencies = [
+    "earthscope-virtual",
+    "earthscope-virtual-build",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+earthscope-virtual = { workspace = true }
+earthscope-virtual-build = { workspace = true }
+
+[tool.uv.workspace]
+members = ["packages/*"]
+exclude = ["example"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.20.2",
+    "pandas-stubs>=3.1.0.261029",
+    "pytest>=9.0.3",
+    "pytest-httpx>=0.36.2",
+    "ruff>=0.15.12",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["packages/earthscope-virtual/tests", "packages/earthscope-virtual-build/tests"]
+# Each suite's helpers are in a uniquely named module (ev_testing / evb_testing)
+# rather than a `tests` package, so both suites can run in one session.
+pythonpath = ["packages/earthscope-virtual/tests", "packages/earthscope-virtual-build/tests"]
+addopts = "-m 'not network' --import-mode=importlib"
+markers = [
+    "network: hits the public EarthScope bucket / web services (deselect with -m 'not network')",
+]

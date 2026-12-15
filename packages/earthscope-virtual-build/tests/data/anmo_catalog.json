@@ -1,0 +1,4517 @@
+{
+ "source": {
+  "url": "s3://earthscope-geophysical-data/miniseed/IU/2026/250/ANMO.IU.2026.250",
+  "etag": "846c81fd3f584d8477f24f90a64d818e",
+  "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+  "source_key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+  "source_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono"
+ },
+ "items": [
+  {
+   "_id": "6a9f7c987c5b414d923d2f7a",
+   "start": "2026-09-07T00:00:00.019536Z",
+   "end": "2026-09-07T23:59:59.994538Z",
+   "edid": "01H46MXPBBWGYX8WR5EKHNMJK2",
+   "source_id": "FDSN:IU_ANMO_00_B_H_2",
+   "publication_version": 2,
+   "byte_offset": 2988544,
+   "byte_count": 3009024,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.019536Z",
+     "offset": 2988544
+    },
+    {
+     "timestamp": "2026-09-07T00:59:56.894538Z",
+     "offset": 3118080
+    },
+    {
+     "timestamp": "2026-09-07T01:59:56.594538Z",
+     "offset": 3248640
+    },
+    {
+     "timestamp": "2026-09-07T02:59:46.594539Z",
+     "offset": 3376640
+    },
+    {
+     "timestamp": "2026-09-07T03:59:50.594538Z",
+     "offset": 3503104
+    },
+    {
+     "timestamp": "2026-09-07T04:59:52.369538Z",
+     "offset": 3630080
+    },
+    {
+     "timestamp": "2026-09-07T05:59:58.569538Z",
+     "offset": 3756544
+    },
+    {
+     "timestamp": "2026-09-07T06:59:47.744538Z",
+     "offset": 3881984
+    },
+    {
+     "timestamp": "2026-09-07T07:59:49.344538Z",
+     "offset": 4006400
+    },
+    {
+     "timestamp": "2026-09-07T08:59:45.919539Z",
+     "offset": 4129280
+    },
+    {
+     "timestamp": "2026-09-07T09:59:57.344538Z",
+     "offset": 4253696
+    },
+    {
+     "timestamp": "2026-09-07T10:59:48.569538Z",
+     "offset": 4376576
+    },
+    {
+     "timestamp": "2026-09-07T11:59:54.119538Z",
+     "offset": 4499456
+    },
+    {
+     "timestamp": "2026-09-07T12:59:50.344538Z",
+     "offset": 4622848
+    },
+    {
+     "timestamp": "2026-09-07T13:59:50.369538Z",
+     "offset": 4749312
+    },
+    {
+     "timestamp": "2026-09-07T14:59:57.494538Z",
+     "offset": 4875264
+    },
+    {
+     "timestamp": "2026-09-07T15:59:50.894539Z",
+     "offset": 4999680
+    },
+    {
+     "timestamp": "2026-09-07T16:59:50.094539Z",
+     "offset": 5125120
+    },
+    {
+     "timestamp": "2026-09-07T17:59:59.544538Z",
+     "offset": 5250560
+    },
+    {
+     "timestamp": "2026-09-07T18:59:53.594538Z",
+     "offset": 5374976
+    },
+    {
+     "timestamp": "2026-09-07T19:59:52.594538Z",
+     "offset": 5499904
+    },
+    {
+     "timestamp": "2026-09-07T20:59:53.119538Z",
+     "offset": 5624832
+    },
+    {
+     "timestamp": "2026-09-07T21:59:48.194538Z",
+     "offset": 5748736
+    },
+    {
+     "timestamp": "2026-09-07T22:59:50.769538Z",
+     "offset": 5873152
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f7b",
+   "start": "2026-09-07T00:00:00.019538Z",
+   "end": "2026-09-07T23:59:59.994538Z",
+   "edid": "01H46MV9J9FFM1ARQVDZ9SSFQT",
+   "source_id": "FDSN:IU_ANMO_00_B_H_Z",
+   "publication_version": 2,
+   "byte_offset": 5997568,
+   "byte_count": 3187712,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.019538Z",
+     "offset": 5997568
+    },
+    {
+     "timestamp": "2026-09-07T00:59:53.744538Z",
+     "offset": 6132736
+    },
+    {
+     "timestamp": "2026-09-07T01:59:51.594538Z",
+     "offset": 6268928
+    },
+    {
+     "timestamp": "2026-09-07T02:59:47.594538Z",
+     "offset": 6402560
+    },
+    {
+     "timestamp": "2026-09-07T03:59:46.244538Z",
+     "offset": 6535680
+    },
+    {
+     "timestamp": "2026-09-07T04:59:57.444538Z",
+     "offset": 6669824
+    },
+    {
+     "timestamp": "2026-09-07T05:59:51.594539Z",
+     "offset": 6802944
+    },
+    {
+     "timestamp": "2026-09-07T06:59:53.894538Z",
+     "offset": 6936064
+    },
+    {
+     "timestamp": "2026-09-07T07:59:51.869538Z",
+     "offset": 7068672
+    },
+    {
+     "timestamp": "2026-09-07T08:59:53.469538Z",
+     "offset": 7201280
+    },
+    {
+     "timestamp": "2026-09-07T09:59:54.494538Z",
+     "offset": 7333888
+    },
+    {
+     "timestamp": "2026-09-07T10:59:46.994538Z",
+     "offset": 7466496
+    },
+    {
+     "timestamp": "2026-09-07T11:59:59.744538Z",
+     "offset": 7599104
+    },
+    {
+     "timestamp": "2026-09-07T12:59:55.244538Z",
+     "offset": 7731712
+    },
+    {
+     "timestamp": "2026-09-07T13:59:58.344539Z",
+     "offset": 7865344
+    },
+    {
+     "timestamp": "2026-09-07T14:59:59.894538Z",
+     "offset": 7997440
+    },
+    {
+     "timestamp": "2026-09-07T15:59:55.144539Z",
+     "offset": 8128512
+    },
+    {
+     "timestamp": "2026-09-07T16:59:53.194538Z",
+     "offset": 8260608
+    },
+    {
+     "timestamp": "2026-09-07T17:59:57.719538Z",
+     "offset": 8392704
+    },
+    {
+     "timestamp": "2026-09-07T18:59:58.844538Z",
+     "offset": 8524800
+    },
+    {
+     "timestamp": "2026-09-07T19:59:58.994538Z",
+     "offset": 8656384
+    },
+    {
+     "timestamp": "2026-09-07T20:59:50.444538Z",
+     "offset": 8788480
+    },
+    {
+     "timestamp": "2026-09-07T21:59:47.119538Z",
+     "offset": 8920576
+    },
+    {
+     "timestamp": "2026-09-07T22:59:47.969538Z",
+     "offset": 9052672
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f7c",
+   "start": "2026-09-07T00:00:00.069536Z",
+   "end": "2026-09-07T23:59:59.069538Z",
+   "edid": "01H46MXH4GCZD2HRCSQP74JBBC",
+   "source_id": "FDSN:IU_ANMO_00_L_H_1",
+   "publication_version": 2,
+   "byte_offset": 9185280,
+   "byte_count": 142336,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069536Z",
+     "offset": 9185280
+    },
+    {
+     "timestamp": "2026-09-07T00:59:14.069538Z",
+     "offset": 9191424
+    },
+    {
+     "timestamp": "2026-09-07T01:58:20.069538Z",
+     "offset": 9197568
+    },
+    {
+     "timestamp": "2026-09-07T02:59:31.069538Z",
+     "offset": 9203712
+    },
+    {
+     "timestamp": "2026-09-07T03:55:46.069538Z",
+     "offset": 9209344
+    },
+    {
+     "timestamp": "2026-09-07T04:56:44.069538Z",
+     "offset": 9215488
+    },
+    {
+     "timestamp": "2026-09-07T05:58:31.069538Z",
+     "offset": 9221632
+    },
+    {
+     "timestamp": "2026-09-07T06:55:29.069538Z",
+     "offset": 9227264
+    },
+    {
+     "timestamp": "2026-09-07T07:57:01.069538Z",
+     "offset": 9233408
+    },
+    {
+     "timestamp": "2026-09-07T08:58:51.069539Z",
+     "offset": 9239552
+    },
+    {
+     "timestamp": "2026-09-07T09:55:16.069538Z",
+     "offset": 9245184
+    },
+    {
+     "timestamp": "2026-09-07T10:57:39.069538Z",
+     "offset": 9251328
+    },
+    {
+     "timestamp": "2026-09-07T11:59:51.069538Z",
+     "offset": 9257472
+    },
+    {
+     "timestamp": "2026-09-07T12:56:47.069538Z",
+     "offset": 9263104
+    },
+    {
+     "timestamp": "2026-09-07T13:59:39.069538Z",
+     "offset": 9269248
+    },
+    {
+     "timestamp": "2026-09-07T14:57:21.069538Z",
+     "offset": 9274880
+    },
+    {
+     "timestamp": "2026-09-07T15:54:57.069538Z",
+     "offset": 9280512
+    },
+    {
+     "timestamp": "2026-09-07T16:58:23.069538Z",
+     "offset": 9286656
+    },
+    {
+     "timestamp": "2026-09-07T17:55:54.069538Z",
+     "offset": 9292288
+    },
+    {
+     "timestamp": "2026-09-07T18:59:05.069538Z",
+     "offset": 9298432
+    },
+    {
+     "timestamp": "2026-09-07T19:57:01.069538Z",
+     "offset": 9304064
+    },
+    {
+     "timestamp": "2026-09-07T20:54:48.069539Z",
+     "offset": 9309696
+    },
+    {
+     "timestamp": "2026-09-07T21:58:25.069538Z",
+     "offset": 9315840
+    },
+    {
+     "timestamp": "2026-09-07T22:56:36.069538Z",
+     "offset": 9321472
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f7d",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:59.069538Z",
+   "edid": "01H46MYNFB4BT0WGTRKPEC52XE",
+   "source_id": "FDSN:IU_ANMO_00_L_H_2",
+   "publication_version": 2,
+   "byte_offset": 9327616,
+   "byte_count": 143360,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 9327616
+    },
+    {
+     "timestamp": "2026-09-07T00:57:44.069538Z",
+     "offset": 9333760
+    },
+    {
+     "timestamp": "2026-09-07T01:56:50.069538Z",
+     "offset": 9339904
+    },
+    {
+     "timestamp": "2026-09-07T02:57:07.069539Z",
+     "offset": 9346048
+    },
+    {
+     "timestamp": "2026-09-07T03:58:03.069538Z",
+     "offset": 9352192
+    },
+    {
+     "timestamp": "2026-09-07T04:59:16.069539Z",
+     "offset": 9358336
+    },
+    {
+     "timestamp": "2026-09-07T05:55:08.069538Z",
+     "offset": 9363968
+    },
+    {
+     "timestamp": "2026-09-07T06:55:41.069538Z",
+     "offset": 9370112
+    },
+    {
+     "timestamp": "2026-09-07T07:57:09.069538Z",
+     "offset": 9376256
+    },
+    {
+     "timestamp": "2026-09-07T08:59:22.069539Z",
+     "offset": 9382400
+    },
+    {
+     "timestamp": "2026-09-07T09:55:54.069536Z",
+     "offset": 9388032
+    },
+    {
+     "timestamp": "2026-09-07T10:57:29.069538Z",
+     "offset": 9394176
+    },
+    {
+     "timestamp": "2026-09-07T11:59:39.069538Z",
+     "offset": 9400320
+    },
+    {
+     "timestamp": "2026-09-07T12:56:39.069538Z",
+     "offset": 9405952
+    },
+    {
+     "timestamp": "2026-09-07T13:59:06.069539Z",
+     "offset": 9412096
+    },
+    {
+     "timestamp": "2026-09-07T14:56:48.069539Z",
+     "offset": 9417728
+    },
+    {
+     "timestamp": "2026-09-07T15:59:35.069538Z",
+     "offset": 9423872
+    },
+    {
+     "timestamp": "2026-09-07T16:57:11.069538Z",
+     "offset": 9429504
+    },
+    {
+     "timestamp": "2026-09-07T17:59:38.069538Z",
+     "offset": 9435648
+    },
+    {
+     "timestamp": "2026-09-07T18:57:36.069538Z",
+     "offset": 9441280
+    },
+    {
+     "timestamp": "2026-09-07T19:55:10.069539Z",
+     "offset": 9446912
+    },
+    {
+     "timestamp": "2026-09-07T20:58:09.069538Z",
+     "offset": 9453056
+    },
+    {
+     "timestamp": "2026-09-07T21:56:14.069538Z",
+     "offset": 9458688
+    },
+    {
+     "timestamp": "2026-09-07T22:59:24.069538Z",
+     "offset": 9464832
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f7e",
+   "start": "2026-09-07T00:00:00.069536Z",
+   "end": "2026-09-07T23:59:59.069538Z",
+   "edid": "01H46MWSZYEPKCXVMFM84678RF",
+   "source_id": "FDSN:IU_ANMO_00_L_H_Z",
+   "publication_version": 2,
+   "byte_offset": 9470976,
+   "byte_count": 150528,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069536Z",
+     "offset": 9470976
+    },
+    {
+     "timestamp": "2026-09-07T00:57:39.069538Z",
+     "offset": 9477632
+    },
+    {
+     "timestamp": "2026-09-07T01:57:48.069538Z",
+     "offset": 9484288
+    },
+    {
+     "timestamp": "2026-09-07T02:55:30.069538Z",
+     "offset": 9490432
+    },
+    {
+     "timestamp": "2026-09-07T03:57:50.069538Z",
+     "offset": 9497088
+    },
+    {
+     "timestamp": "2026-09-07T04:55:20.069538Z",
+     "offset": 9503232
+    },
+    {
+     "timestamp": "2026-09-07T05:57:27.069538Z",
+     "offset": 9509888
+    },
+    {
+     "timestamp": "2026-09-07T06:55:50.069538Z",
+     "offset": 9516032
+    },
+    {
+     "timestamp": "2026-09-07T07:59:01.069538Z",
+     "offset": 9522688
+    },
+    {
+     "timestamp": "2026-09-07T08:57:31.069538Z",
+     "offset": 9528832
+    },
+    {
+     "timestamp": "2026-09-07T09:56:40.069538Z",
+     "offset": 9534976
+    },
+    {
+     "timestamp": "2026-09-07T10:59:40.069538Z",
+     "offset": 9541632
+    },
+    {
+     "timestamp": "2026-09-07T11:59:18.069538Z",
+     "offset": 9547776
+    },
+    {
+     "timestamp": "2026-09-07T12:58:10.069538Z",
+     "offset": 9553920
+    },
+    {
+     "timestamp": "2026-09-07T13:57:53.069538Z",
+     "offset": 9560064
+    },
+    {
+     "timestamp": "2026-09-07T14:57:47.069539Z",
+     "offset": 9566208
+    },
+    {
+     "timestamp": "2026-09-07T15:58:26.069538Z",
+     "offset": 9572352
+    },
+    {
+     "timestamp": "2026-09-07T16:58:19.069538Z",
+     "offset": 9578496
+    },
+    {
+     "timestamp": "2026-09-07T17:58:39.069538Z",
+     "offset": 9584640
+    },
+    {
+     "timestamp": "2026-09-07T18:58:51.069538Z",
+     "offset": 9590784
+    },
+    {
+     "timestamp": "2026-09-07T19:59:10.069539Z",
+     "offset": 9596928
+    },
+    {
+     "timestamp": "2026-09-07T20:59:53.069538Z",
+     "offset": 9603072
+    },
+    {
+     "timestamp": "2026-09-07T21:55:40.069538Z",
+     "offset": 9608704
+    },
+    {
+     "timestamp": "2026-09-07T22:56:14.069538Z",
+     "offset": 9614848
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f81",
+   "start": "2026-09-07T00:00:00.069536Z",
+   "end": "2026-09-07T23:59:50.069538Z",
+   "edid": "01H46MYF4VZZJ9R59NVH9E0CPB",
+   "source_id": "FDSN:IU_ANMO_00_V_H_Z",
+   "publication_version": 2,
+   "byte_offset": 9636352,
+   "byte_count": 6656,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069536Z",
+     "offset": 9636352
+    },
+    {
+     "timestamp": "2026-09-07T01:43:40.069539Z",
+     "offset": 9636864
+    },
+    {
+     "timestamp": "2026-09-07T03:30:30.069538Z",
+     "offset": 9637376
+    },
+    {
+     "timestamp": "2026-09-07T05:26:30.069538Z",
+     "offset": 9637888
+    },
+    {
+     "timestamp": "2026-09-07T07:13:40.069539Z",
+     "offset": 9638400
+    },
+    {
+     "timestamp": "2026-09-07T09:04:30.069538Z",
+     "offset": 9638912
+    },
+    {
+     "timestamp": "2026-09-07T11:02:20.069538Z",
+     "offset": 9639424
+    },
+    {
+     "timestamp": "2026-09-07T12:59:40.069538Z",
+     "offset": 9639936
+    },
+    {
+     "timestamp": "2026-09-07T14:56:20.069539Z",
+     "offset": 9640448
+    },
+    {
+     "timestamp": "2026-09-07T16:53:40.069538Z",
+     "offset": 9640960
+    },
+    {
+     "timestamp": "2026-09-07T18:46:40.069538Z",
+     "offset": 9641472
+    },
+    {
+     "timestamp": "2026-09-07T20:43:40.069538Z",
+     "offset": 9641984
+    },
+    {
+     "timestamp": "2026-09-07T22:40:50.069538Z",
+     "offset": 9642496
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f82",
+   "start": "2026-09-07T00:00:00.019538Z",
+   "end": "2026-09-07T23:59:59.994538Z",
+   "edid": "01H46MX6ESBDBASMNMB3K6Z9RR",
+   "source_id": "FDSN:IU_ANMO_10_B_H_1",
+   "publication_version": 2,
+   "byte_offset": 9643008,
+   "byte_count": 3142656,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.019538Z",
+     "offset": 9643008
+    },
+    {
+     "timestamp": "2026-09-07T00:59:46.594538Z",
+     "offset": 9778176
+    },
+    {
+     "timestamp": "2026-09-07T01:59:56.194538Z",
+     "offset": 9914880
+    },
+    {
+     "timestamp": "2026-09-07T02:59:55.894538Z",
+     "offset": 10048512
+    },
+    {
+     "timestamp": "2026-09-07T03:59:56.519538Z",
+     "offset": 10180096
+    },
+    {
+     "timestamp": "2026-09-07T04:59:59.019538Z",
+     "offset": 10312192
+    },
+    {
+     "timestamp": "2026-09-07T05:59:59.494538Z",
+     "offset": 10443264
+    },
+    {
+     "timestamp": "2026-09-07T06:59:46.169538Z",
+     "offset": 10573824
+    },
+    {
+     "timestamp": "2026-09-07T07:59:48.469538Z",
+     "offset": 10703872
+    },
+    {
+     "timestamp": "2026-09-07T08:59:53.494538Z",
+     "offset": 10832384
+    },
+    {
+     "timestamp": "2026-09-07T09:59:59.219538Z",
+     "offset": 10961920
+    },
+    {
+     "timestamp": "2026-09-07T10:59:54.094538Z",
+     "offset": 11090432
+    },
+    {
+     "timestamp": "2026-09-07T11:59:58.744538Z",
+     "offset": 11218944
+    },
+    {
+     "timestamp": "2026-09-07T12:59:51.844539Z",
+     "offset": 11347968
+    },
+    {
+     "timestamp": "2026-09-07T13:59:47.194538Z",
+     "offset": 11480064
+    },
+    {
+     "timestamp": "2026-09-07T14:59:48.469539Z",
+     "offset": 11611648
+    },
+    {
+     "timestamp": "2026-09-07T15:59:51.369538Z",
+     "offset": 11742208
+    },
+    {
+     "timestamp": "2026-09-07T16:59:52.369538Z",
+     "offset": 11873280
+    },
+    {
+     "timestamp": "2026-09-07T17:59:55.719539Z",
+     "offset": 12004352
+    },
+    {
+     "timestamp": "2026-09-07T18:59:57.869538Z",
+     "offset": 12134912
+    },
+    {
+     "timestamp": "2026-09-07T19:59:58.094538Z",
+     "offset": 12265472
+    },
+    {
+     "timestamp": "2026-09-07T20:59:57.419538Z",
+     "offset": 12396032
+    },
+    {
+     "timestamp": "2026-09-07T21:59:47.744538Z",
+     "offset": 12525568
+    },
+    {
+     "timestamp": "2026-09-07T22:59:55.894538Z",
+     "offset": 12655616
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f83",
+   "start": "2026-09-07T00:00:00.019538Z",
+   "end": "2026-09-07T23:59:59.994538Z",
+   "edid": "01H46MWZMRE3H9H5A58RRW9CZR",
+   "source_id": "FDSN:IU_ANMO_10_B_H_2",
+   "publication_version": 2,
+   "byte_offset": 12785664,
+   "byte_count": 3124224,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.019538Z",
+     "offset": 12785664
+    },
+    {
+     "timestamp": "2026-09-07T00:59:47.969538Z",
+     "offset": 12919296
+    },
+    {
+     "timestamp": "2026-09-07T01:59:48.569536Z",
+     "offset": 13055488
+    },
+    {
+     "timestamp": "2026-09-07T02:59:54.494538Z",
+     "offset": 13188608
+    },
+    {
+     "timestamp": "2026-09-07T03:59:55.744538Z",
+     "offset": 13320192
+    },
+    {
+     "timestamp": "2026-09-07T04:59:50.344536Z",
+     "offset": 13451776
+    },
+    {
+     "timestamp": "2026-09-07T05:59:50.494538Z",
+     "offset": 13581824
+    },
+    {
+     "timestamp": "2026-09-07T06:59:59.419536Z",
+     "offset": 13711872
+    },
+    {
+     "timestamp": "2026-09-07T07:59:49.194538Z",
+     "offset": 13840896
+    },
+    {
+     "timestamp": "2026-09-07T08:59:51.594538Z",
+     "offset": 13969408
+    },
+    {
+     "timestamp": "2026-09-07T09:59:51.569538Z",
+     "offset": 14098432
+    },
+    {
+     "timestamp": "2026-09-07T10:59:50.394538Z",
+     "offset": 14225920
+    },
+    {
+     "timestamp": "2026-09-07T11:59:45.894538Z",
+     "offset": 14353408
+    },
+    {
+     "timestamp": "2026-09-07T12:59:48.519538Z",
+     "offset": 14481920
+    },
+    {
+     "timestamp": "2026-09-07T13:59:59.594538Z",
+     "offset": 14613504
+    },
+    {
+     "timestamp": "2026-09-07T14:59:57.394539Z",
+     "offset": 14744064
+    },
+    {
+     "timestamp": "2026-09-07T15:59:57.744538Z",
+     "offset": 14873600
+    },
+    {
+     "timestamp": "2026-09-07T16:59:47.744538Z",
+     "offset": 15003136
+    },
+    {
+     "timestamp": "2026-09-07T17:59:53.894538Z",
+     "offset": 15133184
+    },
+    {
+     "timestamp": "2026-09-07T18:59:53.219538Z",
+     "offset": 15263232
+    },
+    {
+     "timestamp": "2026-09-07T19:59:47.419538Z",
+     "offset": 15392768
+    },
+    {
+     "timestamp": "2026-09-07T20:59:58.069538Z",
+     "offset": 15523328
+    },
+    {
+     "timestamp": "2026-09-07T21:59:49.919538Z",
+     "offset": 15651840
+    },
+    {
+     "timestamp": "2026-09-07T22:59:49.969538Z",
+     "offset": 15780864
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f84",
+   "start": "2026-09-07T00:00:00.019538Z",
+   "end": "2026-09-07T23:59:59.994538Z",
+   "edid": "01H46MYCD91TGBXHWF6R1THTGY",
+   "source_id": "FDSN:IU_ANMO_10_B_H_Z",
+   "publication_version": 2,
+   "byte_offset": 15909888,
+   "byte_count": 3184128,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.019538Z",
+     "offset": 15909888
+    },
+    {
+     "timestamp": "2026-09-07T00:59:54.894539Z",
+     "offset": 16046080
+    },
+    {
+     "timestamp": "2026-09-07T01:59:58.219538Z",
+     "offset": 16183808
+    },
+    {
+     "timestamp": "2026-09-07T02:59:59.319538Z",
+     "offset": 16317952
+    },
+    {
+     "timestamp": "2026-09-07T03:59:48.194538Z",
+     "offset": 16450560
+    },
+    {
+     "timestamp": "2026-09-07T04:59:49.719536Z",
+     "offset": 16584192
+    },
+    {
+     "timestamp": "2026-09-07T05:59:45.969538Z",
+     "offset": 16716800
+    },
+    {
+     "timestamp": "2026-09-07T06:59:45.744538Z",
+     "offset": 16849408
+    },
+    {
+     "timestamp": "2026-09-07T07:59:56.919538Z",
+     "offset": 16982016
+    },
+    {
+     "timestamp": "2026-09-07T08:59:57.894538Z",
+     "offset": 17113088
+    },
+    {
+     "timestamp": "2026-09-07T09:59:48.344538Z",
+     "offset": 17244160
+    },
+    {
+     "timestamp": "2026-09-07T10:59:46.719538Z",
+     "offset": 17375744
+    },
+    {
+     "timestamp": "2026-09-07T11:59:55.919539Z",
+     "offset": 17506816
+    },
+    {
+     "timestamp": "2026-09-07T12:59:59.744538Z",
+     "offset": 17638912
+    },
+    {
+     "timestamp": "2026-09-07T13:59:54.469538Z",
+     "offset": 17772544
+    },
+    {
+     "timestamp": "2026-09-07T14:59:53.394538Z",
+     "offset": 17905664
+    },
+    {
+     "timestamp": "2026-09-07T15:59:58.469538Z",
+     "offset": 18037760
+    },
+    {
+     "timestamp": "2026-09-07T16:59:54.594538Z",
+     "offset": 18170368
+    },
+    {
+     "timestamp": "2026-09-07T17:59:57.844538Z",
+     "offset": 18302976
+    },
+    {
+     "timestamp": "2026-09-07T18:59:53.344538Z",
+     "offset": 18435072
+    },
+    {
+     "timestamp": "2026-09-07T19:59:58.194538Z",
+     "offset": 18567168
+    },
+    {
+     "timestamp": "2026-09-07T20:59:56.344538Z",
+     "offset": 18699264
+    },
+    {
+     "timestamp": "2026-09-07T21:59:56.194538Z",
+     "offset": 18830848
+    },
+    {
+     "timestamp": "2026-09-07T22:59:53.194538Z",
+     "offset": 18962432
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f85",
+   "start": "2026-09-07T00:00:00.008393Z",
+   "end": "2026-09-07T23:59:59.998393Z",
+   "edid": "01H46MXY7AZ3HY3N4FRY12RM75",
+   "source_id": "FDSN:IU_ANMO_10_H_H_1",
+   "publication_version": 2,
+   "byte_offset": 19094016,
+   "byte_count": 7171072,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.008393Z",
+     "offset": 19094016
+    },
+    {
+     "timestamp": "2026-09-07T00:59:56.708394Z",
+     "offset": 19398656
+    },
+    {
+     "timestamp": "2026-09-07T01:59:55.328393Z",
+     "offset": 19704320
+    },
+    {
+     "timestamp": "2026-09-07T02:59:58.428393Z",
+     "offset": 20005888
+    },
+    {
+     "timestamp": "2026-09-07T03:59:59.968393Z",
+     "offset": 20305408
+    },
+    {
+     "timestamp": "2026-09-07T04:59:56.558393Z",
+     "offset": 20603392
+    },
+    {
+     "timestamp": "2026-09-07T05:59:56.028393Z",
+     "offset": 20899840
+    },
+    {
+     "timestamp": "2026-09-07T06:59:59.818391Z",
+     "offset": 21197312
+    },
+    {
+     "timestamp": "2026-09-07T07:59:55.538393Z",
+     "offset": 21492224
+    },
+    {
+     "timestamp": "2026-09-07T08:59:54.038393Z",
+     "offset": 21786624
+    },
+    {
+     "timestamp": "2026-09-07T09:59:53.898393Z",
+     "offset": 22082048
+    },
+    {
+     "timestamp": "2026-09-07T10:59:57.488393Z",
+     "offset": 22375424
+    },
+    {
+     "timestamp": "2026-09-07T11:59:57.648393Z",
+     "offset": 22668288
+    },
+    {
+     "timestamp": "2026-09-07T12:59:59.578393Z",
+     "offset": 22962176
+    },
+    {
+     "timestamp": "2026-09-07T13:59:58.408393Z",
+     "offset": 23262720
+    },
+    {
+     "timestamp": "2026-09-07T14:59:56.288393Z",
+     "offset": 23561216
+    },
+    {
+     "timestamp": "2026-09-07T15:59:58.968393Z",
+     "offset": 23859712
+    },
+    {
+     "timestamp": "2026-09-07T16:59:59.758393Z",
+     "offset": 24158720
+    },
+    {
+     "timestamp": "2026-09-07T17:59:55.138394Z",
+     "offset": 24458752
+    },
+    {
+     "timestamp": "2026-09-07T18:59:56.748393Z",
+     "offset": 24759296
+    },
+    {
+     "timestamp": "2026-09-07T19:59:55.968393Z",
+     "offset": 25060352
+    },
+    {
+     "timestamp": "2026-09-07T20:59:58.848393Z",
+     "offset": 25362432
+    },
+    {
+     "timestamp": "2026-09-07T21:59:54.708393Z",
+     "offset": 25662464
+    },
+    {
+     "timestamp": "2026-09-07T22:59:55.648393Z",
+     "offset": 25962496
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f86",
+   "start": "2026-09-07T00:00:00.008393Z",
+   "end": "2026-09-07T23:59:59.998393Z",
+   "edid": "01H46MY803NKRJTVY3K8KZ72W7",
+   "source_id": "FDSN:IU_ANMO_10_H_H_2",
+   "publication_version": 2,
+   "byte_offset": 26265088,
+   "byte_count": 7016960,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.008393Z",
+     "offset": 26265088
+    },
+    {
+     "timestamp": "2026-09-07T00:59:57.748394Z",
+     "offset": 26564096
+    },
+    {
+     "timestamp": "2026-09-07T01:59:59.468393Z",
+     "offset": 26863104
+    },
+    {
+     "timestamp": "2026-09-07T02:59:58.918393Z",
+     "offset": 27156992
+    },
+    {
+     "timestamp": "2026-09-07T03:59:58.578393Z",
+     "offset": 27449856
+    },
+    {
+     "timestamp": "2026-09-07T04:59:55.158393Z",
+     "offset": 27740672
+    },
+    {
+     "timestamp": "2026-09-07T05:59:55.428391Z",
+     "offset": 28029952
+    },
+    {
+     "timestamp": "2026-09-07T06:59:58.358391Z",
+     "offset": 28319232
+    },
+    {
+     "timestamp": "2026-09-07T07:59:55.158393Z",
+     "offset": 28606976
+    },
+    {
+     "timestamp": "2026-09-07T08:59:54.338393Z",
+     "offset": 28894208
+    },
+    {
+     "timestamp": "2026-09-07T09:59:55.488393Z",
+     "offset": 29182976
+    },
+    {
+     "timestamp": "2026-09-07T10:59:58.028393Z",
+     "offset": 29468672
+    },
+    {
+     "timestamp": "2026-09-07T11:59:56.138394Z",
+     "offset": 29754368
+    },
+    {
+     "timestamp": "2026-09-07T12:59:55.708394Z",
+     "offset": 30041600
+    },
+    {
+     "timestamp": "2026-09-07T13:59:57.918393Z",
+     "offset": 30332416
+    },
+    {
+     "timestamp": "2026-09-07T14:59:56.958393Z",
+     "offset": 30623744
+    },
+    {
+     "timestamp": "2026-09-07T15:59:54.538393Z",
+     "offset": 30915072
+    },
+    {
+     "timestamp": "2026-09-07T16:59:55.868393Z",
+     "offset": 31208448
+    },
+    {
+     "timestamp": "2026-09-07T17:59:59.968394Z",
+     "offset": 31502848
+    },
+    {
+     "timestamp": "2026-09-07T18:59:57.938393Z",
+     "offset": 31797248
+    },
+    {
+     "timestamp": "2026-09-07T19:59:56.288393Z",
+     "offset": 32092160
+    },
+    {
+     "timestamp": "2026-09-07T20:59:53.918393Z",
+     "offset": 32389632
+    },
+    {
+     "timestamp": "2026-09-07T21:59:55.968393Z",
+     "offset": 32686592
+    },
+    {
+     "timestamp": "2026-09-07T22:59:53.718393Z",
+     "offset": 32983040
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f87",
+   "start": "2026-09-07T00:00:00.008393Z",
+   "end": "2026-09-07T23:59:59.998393Z",
+   "edid": "01H46MWG24PAMFF06MHV9JNFV0",
+   "source_id": "FDSN:IU_ANMO_10_H_H_Z",
+   "publication_version": 2,
+   "byte_offset": 33282048,
+   "byte_count": 8139776,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.008393Z",
+     "offset": 33282048
+    },
+    {
+     "timestamp": "2026-09-07T00:59:55.168394Z",
+     "offset": 33622528
+    },
+    {
+     "timestamp": "2026-09-07T01:59:54.758393Z",
+     "offset": 33964544
+    },
+    {
+     "timestamp": "2026-09-07T02:59:54.968393Z",
+     "offset": 34301952
+    },
+    {
+     "timestamp": "2026-09-07T03:59:58.028393Z",
+     "offset": 34641408
+    },
+    {
+     "timestamp": "2026-09-07T04:59:58.458393Z",
+     "offset": 34981888
+    },
+    {
+     "timestamp": "2026-09-07T05:59:54.568393Z",
+     "offset": 35320320
+    },
+    {
+     "timestamp": "2026-09-07T06:59:59.178391Z",
+     "offset": 35661824
+    },
+    {
+     "timestamp": "2026-09-07T07:59:58.638393Z",
+     "offset": 36002304
+    },
+    {
+     "timestamp": "2026-09-07T08:59:58.028393Z",
+     "offset": 36342784
+    },
+    {
+     "timestamp": "2026-09-07T09:59:54.928393Z",
+     "offset": 36683776
+    },
+    {
+     "timestamp": "2026-09-07T10:59:55.078393Z",
+     "offset": 37025280
+    },
+    {
+     "timestamp": "2026-09-07T11:59:59.338393Z",
+     "offset": 37365760
+    },
+    {
+     "timestamp": "2026-09-07T12:59:55.588394Z",
+     "offset": 37706240
+    },
+    {
+     "timestamp": "2026-09-07T13:59:55.648393Z",
+     "offset": 38046720
+    },
+    {
+     "timestamp": "2026-09-07T14:59:57.688394Z",
+     "offset": 38383616
+    },
+    {
+     "timestamp": "2026-09-07T15:59:57.868393Z",
+     "offset": 38717952
+    },
+    {
+     "timestamp": "2026-09-07T16:59:56.928393Z",
+     "offset": 39053312
+    },
+    {
+     "timestamp": "2026-09-07T17:59:59.348394Z",
+     "offset": 39388672
+    },
+    {
+     "timestamp": "2026-09-07T18:59:56.688393Z",
+     "offset": 39724544
+    },
+    {
+     "timestamp": "2026-09-07T19:59:57.448394Z",
+     "offset": 40061440
+    },
+    {
+     "timestamp": "2026-09-07T20:59:58.788393Z",
+     "offset": 40400384
+    },
+    {
+     "timestamp": "2026-09-07T21:59:59.288393Z",
+     "offset": 40740864
+    },
+    {
+     "timestamp": "2026-09-07T22:59:54.968393Z",
+     "offset": 41080832
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f88",
+   "start": "2026-09-07T00:00:00.069536Z",
+   "end": "2026-09-07T23:59:59.069536Z",
+   "edid": "01H46MXXB2T7XVXRJ9DEVZPHRQ",
+   "source_id": "FDSN:IU_ANMO_10_L_H_1",
+   "publication_version": 2,
+   "byte_offset": 41421824,
+   "byte_count": 152064,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069536Z",
+     "offset": 41421824
+    },
+    {
+     "timestamp": "2026-09-07T00:59:44.069539Z",
+     "offset": 41428480
+    },
+    {
+     "timestamp": "2026-09-07T01:59:25.069538Z",
+     "offset": 41435136
+    },
+    {
+     "timestamp": "2026-09-07T02:55:57.069538Z",
+     "offset": 41441280
+    },
+    {
+     "timestamp": "2026-09-07T03:57:27.069538Z",
+     "offset": 41447936
+    },
+    {
+     "timestamp": "2026-09-07T04:59:41.069538Z",
+     "offset": 41454592
+    },
+    {
+     "timestamp": "2026-09-07T05:56:32.069538Z",
+     "offset": 41460736
+    },
+    {
+     "timestamp": "2026-09-07T06:58:13.069538Z",
+     "offset": 41467392
+    },
+    {
+     "timestamp": "2026-09-07T07:56:03.069538Z",
+     "offset": 41473536
+    },
+    {
+     "timestamp": "2026-09-07T08:58:50.069538Z",
+     "offset": 41480192
+    },
+    {
+     "timestamp": "2026-09-07T09:56:51.069538Z",
+     "offset": 41486336
+    },
+    {
+     "timestamp": "2026-09-07T10:59:21.069538Z",
+     "offset": 41492992
+    },
+    {
+     "timestamp": "2026-09-07T11:57:56.069539Z",
+     "offset": 41499136
+    },
+    {
+     "timestamp": "2026-09-07T12:57:02.069538Z",
+     "offset": 41505280
+    },
+    {
+     "timestamp": "2026-09-07T13:56:08.069538Z",
+     "offset": 41511424
+    },
+    {
+     "timestamp": "2026-09-07T14:55:47.069538Z",
+     "offset": 41517568
+    },
+    {
+     "timestamp": "2026-09-07T15:59:51.069538Z",
+     "offset": 41524224
+    },
+    {
+     "timestamp": "2026-09-07T16:59:21.069538Z",
+     "offset": 41530368
+    },
+    {
+     "timestamp": "2026-09-07T17:58:19.069538Z",
+     "offset": 41536512
+    },
+    {
+     "timestamp": "2026-09-07T18:58:30.069536Z",
+     "offset": 41542656
+    },
+    {
+     "timestamp": "2026-09-07T19:58:33.069539Z",
+     "offset": 41548800
+    },
+    {
+     "timestamp": "2026-09-07T20:58:10.069538Z",
+     "offset": 41554944
+    },
+    {
+     "timestamp": "2026-09-07T21:58:23.069538Z",
+     "offset": 41561088
+    },
+    {
+     "timestamp": "2026-09-07T22:58:52.069538Z",
+     "offset": 41567232
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f89",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:59.069538Z",
+   "edid": "01H46MYM9AKX1WVBKJKAPT8YVP",
+   "source_id": "FDSN:IU_ANMO_10_L_H_2",
+   "publication_version": 2,
+   "byte_offset": 41573888,
+   "byte_count": 150016,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 41573888
+    },
+    {
+     "timestamp": "2026-09-07T00:58:48.069539Z",
+     "offset": 41580544
+    },
+    {
+     "timestamp": "2026-09-07T01:59:21.069538Z",
+     "offset": 41587200
+    },
+    {
+     "timestamp": "2026-09-07T02:57:06.069538Z",
+     "offset": 41593344
+    },
+    {
+     "timestamp": "2026-09-07T03:59:44.069539Z",
+     "offset": 41600000
+    },
+    {
+     "timestamp": "2026-09-07T04:56:54.069538Z",
+     "offset": 41606144
+    },
+    {
+     "timestamp": "2026-09-07T05:55:13.069538Z",
+     "offset": 41612288
+    },
+    {
+     "timestamp": "2026-09-07T06:58:45.069538Z",
+     "offset": 41618944
+    },
+    {
+     "timestamp": "2026-09-07T07:56:55.069538Z",
+     "offset": 41625088
+    },
+    {
+     "timestamp": "2026-09-07T08:55:19.069538Z",
+     "offset": 41631232
+    },
+    {
+     "timestamp": "2026-09-07T09:58:40.069538Z",
+     "offset": 41637888
+    },
+    {
+     "timestamp": "2026-09-07T10:57:33.069538Z",
+     "offset": 41644032
+    },
+    {
+     "timestamp": "2026-09-07T11:56:36.069538Z",
+     "offset": 41650176
+    },
+    {
+     "timestamp": "2026-09-07T12:56:00.069538Z",
+     "offset": 41656320
+    },
+    {
+     "timestamp": "2026-09-07T13:55:39.069538Z",
+     "offset": 41662464
+    },
+    {
+     "timestamp": "2026-09-07T14:55:20.069538Z",
+     "offset": 41668608
+    },
+    {
+     "timestamp": "2026-09-07T15:55:35.069538Z",
+     "offset": 41674752
+    },
+    {
+     "timestamp": "2026-09-07T16:56:11.069538Z",
+     "offset": 41680896
+    },
+    {
+     "timestamp": "2026-09-07T17:56:09.069538Z",
+     "offset": 41687040
+    },
+    {
+     "timestamp": "2026-09-07T18:56:33.069538Z",
+     "offset": 41693184
+    },
+    {
+     "timestamp": "2026-09-07T19:56:59.069538Z",
+     "offset": 41699328
+    },
+    {
+     "timestamp": "2026-09-07T20:57:15.069538Z",
+     "offset": 41705472
+    },
+    {
+     "timestamp": "2026-09-07T21:58:10.069538Z",
+     "offset": 41711616
+    },
+    {
+     "timestamp": "2026-09-07T22:59:15.069538Z",
+     "offset": 41717760
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f8a",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:59.069538Z",
+   "edid": "01H46MVKAA5RAN4QAFWA328S76",
+   "source_id": "FDSN:IU_ANMO_10_L_H_Z",
+   "publication_version": 2,
+   "byte_offset": 41723904,
+   "byte_count": 161280,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 41723904
+    },
+    {
+     "timestamp": "2026-09-07T00:59:12.069538Z",
+     "offset": 41731072
+    },
+    {
+     "timestamp": "2026-09-07T01:55:38.069538Z",
+     "offset": 41737728
+    },
+    {
+     "timestamp": "2026-09-07T02:58:05.069538Z",
+     "offset": 41744896
+    },
+    {
+     "timestamp": "2026-09-07T03:55:54.069538Z",
+     "offset": 41751552
+    },
+    {
+     "timestamp": "2026-09-07T04:58:23.069538Z",
+     "offset": 41758720
+    },
+    {
+     "timestamp": "2026-09-07T05:56:20.069538Z",
+     "offset": 41765376
+    },
+    {
+     "timestamp": "2026-09-07T06:59:14.069538Z",
+     "offset": 41772544
+    },
+    {
+     "timestamp": "2026-09-07T07:58:13.069538Z",
+     "offset": 41779200
+    },
+    {
+     "timestamp": "2026-09-07T08:56:44.069539Z",
+     "offset": 41785856
+    },
+    {
+     "timestamp": "2026-09-07T09:56:13.069538Z",
+     "offset": 41792512
+    },
+    {
+     "timestamp": "2026-09-07T10:59:38.069538Z",
+     "offset": 41799680
+    },
+    {
+     "timestamp": "2026-09-07T11:59:28.069538Z",
+     "offset": 41806336
+    },
+    {
+     "timestamp": "2026-09-07T12:58:58.069539Z",
+     "offset": 41812992
+    },
+    {
+     "timestamp": "2026-09-07T13:59:38.069536Z",
+     "offset": 41819648
+    },
+    {
+     "timestamp": "2026-09-07T14:55:49.069538Z",
+     "offset": 41825792
+    },
+    {
+     "timestamp": "2026-09-07T15:57:14.069538Z",
+     "offset": 41832448
+    },
+    {
+     "timestamp": "2026-09-07T16:57:45.069536Z",
+     "offset": 41839104
+    },
+    {
+     "timestamp": "2026-09-07T17:58:47.069539Z",
+     "offset": 41845760
+    },
+    {
+     "timestamp": "2026-09-07T18:55:40.069538Z",
+     "offset": 41851904
+    },
+    {
+     "timestamp": "2026-09-07T19:57:04.069538Z",
+     "offset": 41858560
+    },
+    {
+     "timestamp": "2026-09-07T20:58:41.069538Z",
+     "offset": 41865216
+    },
+    {
+     "timestamp": "2026-09-07T21:55:38.069538Z",
+     "offset": 41871360
+    },
+    {
+     "timestamp": "2026-09-07T22:57:08.069538Z",
+     "offset": 41878016
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f8b",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:50.069538Z",
+   "edid": "01H46MYQ886A84DQX6BJMS9V42",
+   "source_id": "FDSN:IU_ANMO_10_V_H_1",
+   "publication_version": 2,
+   "byte_offset": 41885184,
+   "byte_count": 7680,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 41885184
+    },
+    {
+     "timestamp": "2026-09-07T01:06:00.069538Z",
+     "offset": 41885696
+    },
+    {
+     "timestamp": "2026-09-07T02:38:20.069538Z",
+     "offset": 41886208
+    },
+    {
+     "timestamp": "2026-09-07T04:16:40.069538Z",
+     "offset": 41886720
+    },
+    {
+     "timestamp": "2026-09-07T06:07:40.069538Z",
+     "offset": 41887232
+    },
+    {
+     "timestamp": "2026-09-07T07:41:20.069538Z",
+     "offset": 41887744
+    },
+    {
+     "timestamp": "2026-09-07T09:27:10.069538Z",
+     "offset": 41888256
+    },
+    {
+     "timestamp": "2026-09-07T11:18:30.069536Z",
+     "offset": 41888768
+    },
+    {
+     "timestamp": "2026-09-07T13:09:30.069538Z",
+     "offset": 41889280
+    },
+    {
+     "timestamp": "2026-09-07T14:57:00.069538Z",
+     "offset": 41889792
+    },
+    {
+     "timestamp": "2026-09-07T16:47:00.069538Z",
+     "offset": 41890304
+    },
+    {
+     "timestamp": "2026-09-07T18:32:20.069538Z",
+     "offset": 41890816
+    },
+    {
+     "timestamp": "2026-09-07T20:19:50.069538Z",
+     "offset": 41891328
+    },
+    {
+     "timestamp": "2026-09-07T22:08:00.069538Z",
+     "offset": 41891840
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f8c",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:50.069538Z",
+   "edid": "01H46MXDH8WAQRNKT6QJZYZK8S",
+   "source_id": "FDSN:IU_ANMO_10_V_H_2",
+   "publication_version": 2,
+   "byte_offset": 41892864,
+   "byte_count": 7168,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 41892864
+    },
+    {
+     "timestamp": "2026-09-07T00:52:50.069539Z",
+     "offset": 41893376
+    },
+    {
+     "timestamp": "2026-09-07T02:26:40.069538Z",
+     "offset": 41893888
+    },
+    {
+     "timestamp": "2026-09-07T04:09:00.069538Z",
+     "offset": 41894400
+    },
+    {
+     "timestamp": "2026-09-07T05:59:00.069538Z",
+     "offset": 41894912
+    },
+    {
+     "timestamp": "2026-09-07T07:36:30.069538Z",
+     "offset": 41895424
+    },
+    {
+     "timestamp": "2026-09-07T09:22:50.069539Z",
+     "offset": 41895936
+    },
+    {
+     "timestamp": "2026-09-07T11:18:00.069538Z",
+     "offset": 41896448
+    },
+    {
+     "timestamp": "2026-09-07T13:10:40.069538Z",
+     "offset": 41896960
+    },
+    {
+     "timestamp": "2026-09-07T15:00:00.069538Z",
+     "offset": 41897472
+    },
+    {
+     "timestamp": "2026-09-07T16:51:10.069538Z",
+     "offset": 41897984
+    },
+    {
+     "timestamp": "2026-09-07T18:37:10.069536Z",
+     "offset": 41898496
+    },
+    {
+     "timestamp": "2026-09-07T20:26:40.069538Z",
+     "offset": 41899008
+    },
+    {
+     "timestamp": "2026-09-07T22:17:20.069538Z",
+     "offset": 41899520
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f8d",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:50.069538Z",
+   "edid": "01H46MYF4TH1G70XF9DATVM0AG",
+   "source_id": "FDSN:IU_ANMO_10_V_H_Z",
+   "publication_version": 2,
+   "byte_offset": 41900032,
+   "byte_count": 7168,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 41900032
+    },
+    {
+     "timestamp": "2026-09-07T01:37:50.069536Z",
+     "offset": 41900544
+    },
+    {
+     "timestamp": "2026-09-07T03:10:20.069538Z",
+     "offset": 41901056
+    },
+    {
+     "timestamp": "2026-09-07T04:59:00.069538Z",
+     "offset": 41901568
+    },
+    {
+     "timestamp": "2026-09-07T06:45:30.069538Z",
+     "offset": 41902080
+    },
+    {
+     "timestamp": "2026-09-07T08:28:00.069538Z",
+     "offset": 41902592
+    },
+    {
+     "timestamp": "2026-09-07T10:21:30.069538Z",
+     "offset": 41903104
+    },
+    {
+     "timestamp": "2026-09-07T12:15:10.069538Z",
+     "offset": 41903616
+    },
+    {
+     "timestamp": "2026-09-07T14:08:10.069538Z",
+     "offset": 41904128
+    },
+    {
+     "timestamp": "2026-09-07T16:00:50.069538Z",
+     "offset": 41904640
+    },
+    {
+     "timestamp": "2026-09-07T17:52:00.069538Z",
+     "offset": 41905152
+    },
+    {
+     "timestamp": "2026-09-07T19:41:50.069538Z",
+     "offset": 41905664
+    },
+    {
+     "timestamp": "2026-09-07T21:37:10.069538Z",
+     "offset": 41906176
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f8e",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:59.069538Z",
+   "edid": "01H46MWNSGT7RNQY5SVSXQ4ZX7",
+   "source_id": "FDSN:IU_ANMO_20_L_N_1",
+   "publication_version": 2,
+   "byte_offset": 41907200,
+   "byte_count": 61952,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 41907200
+    },
+    {
+     "timestamp": "2026-09-07T00:57:13.069538Z",
+     "offset": 41909760
+    },
+    {
+     "timestamp": "2026-09-07T01:57:18.069538Z",
+     "offset": 41912320
+    },
+    {
+     "timestamp": "2026-09-07T02:57:23.069539Z",
+     "offset": 41914880
+    },
+    {
+     "timestamp": "2026-09-07T03:57:28.069538Z",
+     "offset": 41917440
+    },
+    {
+     "timestamp": "2026-09-07T04:57:33.069538Z",
+     "offset": 41920000
+    },
+    {
+     "timestamp": "2026-09-07T05:57:38.069538Z",
+     "offset": 41922560
+    },
+    {
+     "timestamp": "2026-09-07T06:57:43.069538Z",
+     "offset": 41925120
+    },
+    {
+     "timestamp": "2026-09-07T07:57:48.069536Z",
+     "offset": 41927680
+    },
+    {
+     "timestamp": "2026-09-07T08:57:53.069539Z",
+     "offset": 41930240
+    },
+    {
+     "timestamp": "2026-09-07T09:57:58.069536Z",
+     "offset": 41932800
+    },
+    {
+     "timestamp": "2026-09-07T10:58:03.069539Z",
+     "offset": 41935360
+    },
+    {
+     "timestamp": "2026-09-07T11:58:08.069538Z",
+     "offset": 41937920
+    },
+    {
+     "timestamp": "2026-09-07T12:58:13.069539Z",
+     "offset": 41940480
+    },
+    {
+     "timestamp": "2026-09-07T13:58:18.069538Z",
+     "offset": 41943040
+    },
+    {
+     "timestamp": "2026-09-07T14:58:23.069538Z",
+     "offset": 41945600
+    },
+    {
+     "timestamp": "2026-09-07T15:58:28.069538Z",
+     "offset": 41948160
+    },
+    {
+     "timestamp": "2026-09-07T16:58:33.069538Z",
+     "offset": 41950720
+    },
+    {
+     "timestamp": "2026-09-07T17:58:38.069536Z",
+     "offset": 41953280
+    },
+    {
+     "timestamp": "2026-09-07T18:58:43.069538Z",
+     "offset": 41955840
+    },
+    {
+     "timestamp": "2026-09-07T19:58:48.069539Z",
+     "offset": 41958400
+    },
+    {
+     "timestamp": "2026-09-07T20:58:53.069538Z",
+     "offset": 41960960
+    },
+    {
+     "timestamp": "2026-09-07T21:58:58.069538Z",
+     "offset": 41963520
+    },
+    {
+     "timestamp": "2026-09-07T22:59:03.069538Z",
+     "offset": 41966080
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f8f",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:59.069538Z",
+   "edid": "01H46MXZ6YDQ632RVKJR5G3HN1",
+   "source_id": "FDSN:IU_ANMO_20_L_N_2",
+   "publication_version": 2,
+   "byte_offset": 41969152,
+   "byte_count": 61952,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 41969152
+    },
+    {
+     "timestamp": "2026-09-07T00:57:15.069538Z",
+     "offset": 41971712
+    },
+    {
+     "timestamp": "2026-09-07T01:57:20.069538Z",
+     "offset": 41974272
+    },
+    {
+     "timestamp": "2026-09-07T02:57:25.069538Z",
+     "offset": 41976832
+    },
+    {
+     "timestamp": "2026-09-07T03:57:30.069538Z",
+     "offset": 41979392
+    },
+    {
+     "timestamp": "2026-09-07T04:57:35.069538Z",
+     "offset": 41981952
+    },
+    {
+     "timestamp": "2026-09-07T05:57:40.069538Z",
+     "offset": 41984512
+    },
+    {
+     "timestamp": "2026-09-07T06:57:45.069538Z",
+     "offset": 41987072
+    },
+    {
+     "timestamp": "2026-09-07T07:57:50.069538Z",
+     "offset": 41989632
+    },
+    {
+     "timestamp": "2026-09-07T08:57:55.069539Z",
+     "offset": 41992192
+    },
+    {
+     "timestamp": "2026-09-07T09:58:00.069538Z",
+     "offset": 41994752
+    },
+    {
+     "timestamp": "2026-09-07T10:58:05.069538Z",
+     "offset": 41997312
+    },
+    {
+     "timestamp": "2026-09-07T11:58:10.069538Z",
+     "offset": 41999872
+    },
+    {
+     "timestamp": "2026-09-07T12:58:15.069538Z",
+     "offset": 42002432
+    },
+    {
+     "timestamp": "2026-09-07T13:58:20.069539Z",
+     "offset": 42004992
+    },
+    {
+     "timestamp": "2026-09-07T14:58:25.069538Z",
+     "offset": 42007552
+    },
+    {
+     "timestamp": "2026-09-07T15:58:30.069538Z",
+     "offset": 42010112
+    },
+    {
+     "timestamp": "2026-09-07T16:58:35.069538Z",
+     "offset": 42012672
+    },
+    {
+     "timestamp": "2026-09-07T17:58:40.069536Z",
+     "offset": 42015232
+    },
+    {
+     "timestamp": "2026-09-07T18:58:45.069538Z",
+     "offset": 42017792
+    },
+    {
+     "timestamp": "2026-09-07T19:58:50.069538Z",
+     "offset": 42020352
+    },
+    {
+     "timestamp": "2026-09-07T20:58:55.069538Z",
+     "offset": 42022912
+    },
+    {
+     "timestamp": "2026-09-07T21:59:00.069538Z",
+     "offset": 42025472
+    },
+    {
+     "timestamp": "2026-09-07T22:59:05.069538Z",
+     "offset": 42028032
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f90",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:59.069538Z",
+   "edid": "01H46MWMSHMAEE6SEMPEREJW5T",
+   "source_id": "FDSN:IU_ANMO_20_L_N_Z",
+   "publication_version": 2,
+   "byte_offset": 42031104,
+   "byte_count": 61952,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 42031104
+    },
+    {
+     "timestamp": "2026-09-07T00:56:46.069538Z",
+     "offset": 42033664
+    },
+    {
+     "timestamp": "2026-09-07T01:56:51.069538Z",
+     "offset": 42036224
+    },
+    {
+     "timestamp": "2026-09-07T02:56:56.069539Z",
+     "offset": 42038784
+    },
+    {
+     "timestamp": "2026-09-07T03:57:01.069538Z",
+     "offset": 42041344
+    },
+    {
+     "timestamp": "2026-09-07T04:57:06.069538Z",
+     "offset": 42043904
+    },
+    {
+     "timestamp": "2026-09-07T05:57:11.069538Z",
+     "offset": 42046464
+    },
+    {
+     "timestamp": "2026-09-07T06:57:16.069538Z",
+     "offset": 42049024
+    },
+    {
+     "timestamp": "2026-09-07T07:57:21.069538Z",
+     "offset": 42051584
+    },
+    {
+     "timestamp": "2026-09-07T08:57:26.069539Z",
+     "offset": 42054144
+    },
+    {
+     "timestamp": "2026-09-07T09:57:31.069538Z",
+     "offset": 42056704
+    },
+    {
+     "timestamp": "2026-09-07T10:57:36.069539Z",
+     "offset": 42059264
+    },
+    {
+     "timestamp": "2026-09-07T11:57:41.069538Z",
+     "offset": 42061824
+    },
+    {
+     "timestamp": "2026-09-07T12:57:46.069538Z",
+     "offset": 42064384
+    },
+    {
+     "timestamp": "2026-09-07T13:57:51.069538Z",
+     "offset": 42066944
+    },
+    {
+     "timestamp": "2026-09-07T14:57:56.069539Z",
+     "offset": 42069504
+    },
+    {
+     "timestamp": "2026-09-07T15:58:01.069538Z",
+     "offset": 42072064
+    },
+    {
+     "timestamp": "2026-09-07T16:58:06.069539Z",
+     "offset": 42074624
+    },
+    {
+     "timestamp": "2026-09-07T17:58:11.069538Z",
+     "offset": 42077184
+    },
+    {
+     "timestamp": "2026-09-07T18:58:16.069539Z",
+     "offset": 42079744
+    },
+    {
+     "timestamp": "2026-09-07T19:58:21.069538Z",
+     "offset": 42082304
+    },
+    {
+     "timestamp": "2026-09-07T20:58:26.069538Z",
+     "offset": 42084864
+    },
+    {
+     "timestamp": "2026-09-07T21:58:31.069538Z",
+     "offset": 42087424
+    },
+    {
+     "timestamp": "2026-09-07T22:58:36.069538Z",
+     "offset": 42089984
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f91",
+   "start": "2026-09-07T00:00:00.666680Z",
+   "end": "2026-09-07T23:59:59.666680Z",
+   "edid": "01H46MVC75ZWPVE074T7PCPQKX",
+   "source_id": "FDSN:IU_ANMO_30_L_D_O",
+   "publication_version": 2,
+   "byte_offset": 42093056,
+   "byte_count": 76800,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.666680Z",
+     "offset": 42093056
+    },
+    {
+     "timestamp": "2026-09-07T00:55:08.666681Z",
+     "offset": 42096128
+    },
+    {
+     "timestamp": "2026-09-07T01:53:49.666680Z",
+     "offset": 42099200
+    },
+    {
+     "timestamp": "2026-09-07T02:51:27.666680Z",
+     "offset": 42102272
+    },
+    {
+     "timestamp": "2026-09-07T03:57:29.666680Z",
+     "offset": 42105856
+    },
+    {
+     "timestamp": "2026-09-07T04:56:18.666680Z",
+     "offset": 42108928
+    },
+    {
+     "timestamp": "2026-09-07T05:54:51.666680Z",
+     "offset": 42112000
+    },
+    {
+     "timestamp": "2026-09-07T06:53:11.666680Z",
+     "offset": 42115072
+    },
+    {
+     "timestamp": "2026-09-07T07:50:27.666680Z",
+     "offset": 42118144
+    },
+    {
+     "timestamp": "2026-09-07T08:56:44.666680Z",
+     "offset": 42121728
+    },
+    {
+     "timestamp": "2026-09-07T09:55:20.666680Z",
+     "offset": 42124800
+    },
+    {
+     "timestamp": "2026-09-07T10:53:51.666680Z",
+     "offset": 42127872
+    },
+    {
+     "timestamp": "2026-09-07T11:52:20.666680Z",
+     "offset": 42130944
+    },
+    {
+     "timestamp": "2026-09-07T12:59:31.666680Z",
+     "offset": 42134528
+    },
+    {
+     "timestamp": "2026-09-07T13:57:46.666680Z",
+     "offset": 42137600
+    },
+    {
+     "timestamp": "2026-09-07T14:55:46.666680Z",
+     "offset": 42140672
+    },
+    {
+     "timestamp": "2026-09-07T15:53:53.666680Z",
+     "offset": 42143744
+    },
+    {
+     "timestamp": "2026-09-07T16:51:42.666680Z",
+     "offset": 42146816
+    },
+    {
+     "timestamp": "2026-09-07T17:58:09.666680Z",
+     "offset": 42150400
+    },
+    {
+     "timestamp": "2026-09-07T18:56:04.666678Z",
+     "offset": 42153472
+    },
+    {
+     "timestamp": "2026-09-07T19:53:23.666680Z",
+     "offset": 42156544
+    },
+    {
+     "timestamp": "2026-09-07T20:51:38.666680Z",
+     "offset": 42159616
+    },
+    {
+     "timestamp": "2026-09-07T21:59:27.666680Z",
+     "offset": 42163200
+    },
+    {
+     "timestamp": "2026-09-07T22:57:23.666680Z",
+     "offset": 42166272
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f92",
+   "start": "2026-09-07T00:00:00.971000Z",
+   "end": "2026-09-07T23:59:59.971000Z",
+   "edid": "01H46MWNASYK24RT4ABWWRNT90",
+   "source_id": "FDSN:IU_ANMO_31_L_D_O",
+   "publication_version": 2,
+   "byte_offset": 42169856,
+   "byte_count": 78848,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.971000Z",
+     "offset": 42169856
+    },
+    {
+     "timestamp": "2026-09-07T00:56:59.971001Z",
+     "offset": 42173440
+    },
+    {
+     "timestamp": "2026-09-07T01:59:48.971000Z",
+     "offset": 42177024
+    },
+    {
+     "timestamp": "2026-09-07T02:54:38.971000Z",
+     "offset": 42180608
+    },
+    {
+     "timestamp": "2026-09-07T03:56:18.971000Z",
+     "offset": 42184704
+    },
+    {
+     "timestamp": "2026-09-07T04:54:31.971000Z",
+     "offset": 42187776
+    },
+    {
+     "timestamp": "2026-09-07T05:58:57.971000Z",
+     "offset": 42190848
+    },
+    {
+     "timestamp": "2026-09-07T06:52:58.971000Z",
+     "offset": 42193408
+    },
+    {
+     "timestamp": "2026-09-07T07:59:11.971000Z",
+     "offset": 42196480
+    },
+    {
+     "timestamp": "2026-09-07T08:54:31.971000Z",
+     "offset": 42199040
+    },
+    {
+     "timestamp": "2026-09-07T09:59:47.971000Z",
+     "offset": 42202112
+    },
+    {
+     "timestamp": "2026-09-07T10:54:47.971000Z",
+     "offset": 42204672
+    },
+    {
+     "timestamp": "2026-09-07T11:50:12.971000Z",
+     "offset": 42207232
+    },
+    {
+     "timestamp": "2026-09-07T12:56:32.971000Z",
+     "offset": 42210304
+    },
+    {
+     "timestamp": "2026-09-07T13:50:46.971000Z",
+     "offset": 42212864
+    },
+    {
+     "timestamp": "2026-09-07T14:55:03.971000Z",
+     "offset": 42215936
+    },
+    {
+     "timestamp": "2026-09-07T15:53:21.971000Z",
+     "offset": 42219008
+    },
+    {
+     "timestamp": "2026-09-07T16:59:58.970998Z",
+     "offset": 42223104
+    },
+    {
+     "timestamp": "2026-09-07T17:58:40.971001Z",
+     "offset": 42226688
+    },
+    {
+     "timestamp": "2026-09-07T18:56:03.971000Z",
+     "offset": 42230272
+    },
+    {
+     "timestamp": "2026-09-07T19:52:49.971001Z",
+     "offset": 42233856
+    },
+    {
+     "timestamp": "2026-09-07T20:57:27.971000Z",
+     "offset": 42237952
+    },
+    {
+     "timestamp": "2026-09-07T21:57:36.971000Z",
+     "offset": 42241536
+    },
+    {
+     "timestamp": "2026-09-07T22:59:58.971000Z",
+     "offset": 42245120
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f93",
+   "start": "2026-09-07T00:00:00.019538Z",
+   "end": "2026-09-07T23:59:59.994538Z",
+   "edid": "01H46MX7QMT6JKVXB16KMMFNJN",
+   "source_id": "FDSN:IU_ANMO_32_B_D_F",
+   "publication_version": 2,
+   "byte_offset": 42248704,
+   "byte_count": 8660480,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.019538Z",
+     "offset": 42248704
+    },
+    {
+     "timestamp": "2026-09-07T00:59:56.169538Z",
+     "offset": 42625536
+    },
+    {
+     "timestamp": "2026-09-07T01:59:58.594538Z",
+     "offset": 42985984
+    },
+    {
+     "timestamp": "2026-09-07T02:59:57.344538Z",
+     "offset": 43354624
+    },
+    {
+     "timestamp": "2026-09-07T03:59:58.244538Z",
+     "offset": 43738112
+    },
+    {
+     "timestamp": "2026-09-07T04:59:55.994538Z",
+     "offset": 44102144
+    },
+    {
+     "timestamp": "2026-09-07T05:59:58.444538Z",
+     "offset": 44456448
+    },
+    {
+     "timestamp": "2026-09-07T06:59:59.444538Z",
+     "offset": 44808192
+    },
+    {
+     "timestamp": "2026-09-07T07:59:57.844538Z",
+     "offset": 45155328
+    },
+    {
+     "timestamp": "2026-09-07T08:59:56.794536Z",
+     "offset": 45504000
+    },
+    {
+     "timestamp": "2026-09-07T09:59:59.294538Z",
+     "offset": 45848576
+    },
+    {
+     "timestamp": "2026-09-07T10:59:59.469538Z",
+     "offset": 46188544
+    },
+    {
+     "timestamp": "2026-09-07T11:59:56.444539Z",
+     "offset": 46532096
+    },
+    {
+     "timestamp": "2026-09-07T12:59:54.919539Z",
+     "offset": 46876160
+    },
+    {
+     "timestamp": "2026-09-07T13:59:58.419538Z",
+     "offset": 47222784
+    },
+    {
+     "timestamp": "2026-09-07T14:59:58.844538Z",
+     "offset": 47577600
+    },
+    {
+     "timestamp": "2026-09-07T15:59:57.094538Z",
+     "offset": 47938560
+    },
+    {
+     "timestamp": "2026-09-07T16:59:54.994538Z",
+     "offset": 48315904
+    },
+    {
+     "timestamp": "2026-09-07T17:59:59.569538Z",
+     "offset": 48686592
+    },
+    {
+     "timestamp": "2026-09-07T18:59:59.144538Z",
+     "offset": 49058304
+    },
+    {
+     "timestamp": "2026-09-07T19:59:57.394539Z",
+     "offset": 49445376
+    },
+    {
+     "timestamp": "2026-09-07T20:59:57.694538Z",
+     "offset": 49818112
+    },
+    {
+     "timestamp": "2026-09-07T21:59:54.919538Z",
+     "offset": 50187264
+    },
+    {
+     "timestamp": "2026-09-07T22:59:56.194538Z",
+     "offset": 50549760
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f94",
+   "start": "2026-09-07T00:00:00.008393Z",
+   "end": "2026-09-07T23:59:59.998393Z",
+   "edid": "01H46MYA348X8S0VC9F10KCK5K",
+   "source_id": "FDSN:IU_ANMO_33_H_D_F",
+   "publication_version": 2,
+   "byte_offset": 50909184,
+   "byte_count": 21117440,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.008393Z",
+     "offset": 50909184
+    },
+    {
+     "timestamp": "2026-09-07T00:59:58.188393Z",
+     "offset": 51795456
+    },
+    {
+     "timestamp": "2026-09-07T01:59:59.208393Z",
+     "offset": 52667904
+    },
+    {
+     "timestamp": "2026-09-07T02:59:59.748393Z",
+     "offset": 53553152
+    },
+    {
+     "timestamp": "2026-09-07T03:59:58.768393Z",
+     "offset": 54446592
+    },
+    {
+     "timestamp": "2026-09-07T04:59:59.248393Z",
+     "offset": 55331840
+    },
+    {
+     "timestamp": "2026-09-07T05:59:58.148393Z",
+     "offset": 56215040
+    },
+    {
+     "timestamp": "2026-09-07T06:59:57.878393Z",
+     "offset": 57095680
+    },
+    {
+     "timestamp": "2026-09-07T07:59:59.668393Z",
+     "offset": 57970688
+    },
+    {
+     "timestamp": "2026-09-07T08:59:58.008393Z",
+     "offset": 58850304
+    },
+    {
+     "timestamp": "2026-09-07T09:59:59.098393Z",
+     "offset": 59721728
+    },
+    {
+     "timestamp": "2026-09-07T10:59:59.028393Z",
+     "offset": 60582400
+    },
+    {
+     "timestamp": "2026-09-07T11:59:58.558393Z",
+     "offset": 61450752
+    },
+    {
+     "timestamp": "2026-09-07T12:59:58.068393Z",
+     "offset": 62324224
+    },
+    {
+     "timestamp": "2026-09-07T13:59:59.388394Z",
+     "offset": 63197696
+    },
+    {
+     "timestamp": "2026-09-07T14:59:58.208393Z",
+     "offset": 64081408
+    },
+    {
+     "timestamp": "2026-09-07T15:59:58.638393Z",
+     "offset": 64962560
+    },
+    {
+     "timestamp": "2026-09-07T16:59:58.808393Z",
+     "offset": 65846784
+    },
+    {
+     "timestamp": "2026-09-07T17:59:58.968393Z",
+     "offset": 66728960
+    },
+    {
+     "timestamp": "2026-09-07T18:59:59.348393Z",
+     "offset": 67612672
+    },
+    {
+     "timestamp": "2026-09-07T19:59:58.448393Z",
+     "offset": 68498432
+    },
+    {
+     "timestamp": "2026-09-07T20:59:58.498393Z",
+     "offset": 69384704
+    },
+    {
+     "timestamp": "2026-09-07T21:59:58.008393Z",
+     "offset": 70265856
+    },
+    {
+     "timestamp": "2026-09-07T22:59:58.348393Z",
+     "offset": 71146496
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f95",
+   "start": "2026-09-07T00:00:00.008393Z",
+   "end": "2026-09-07T23:59:59.998393Z",
+   "edid": "01H46MWXRM5FE233N8NNR9G7VK",
+   "source_id": "FDSN:IU_ANMO_34_H_D_F",
+   "publication_version": 2,
+   "byte_offset": 72026624,
+   "byte_count": 6765056,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.008393Z",
+     "offset": 72026624
+    },
+    {
+     "timestamp": "2026-09-07T00:59:53.658393Z",
+     "offset": 72310272
+    },
+    {
+     "timestamp": "2026-09-07T01:59:53.878393Z",
+     "offset": 72591872
+    },
+    {
+     "timestamp": "2026-09-07T02:59:54.158393Z",
+     "offset": 72875520
+    },
+    {
+     "timestamp": "2026-09-07T03:59:59.088391Z",
+     "offset": 73160704
+    },
+    {
+     "timestamp": "2026-09-07T04:59:56.308393Z",
+     "offset": 73442304
+    },
+    {
+     "timestamp": "2026-09-07T05:59:55.588393Z",
+     "offset": 73723392
+    },
+    {
+     "timestamp": "2026-09-07T06:59:58.228393Z",
+     "offset": 74004992
+    },
+    {
+     "timestamp": "2026-09-07T07:59:56.578393Z",
+     "offset": 74285568
+    },
+    {
+     "timestamp": "2026-09-07T08:59:54.528393Z",
+     "offset": 74565632
+    },
+    {
+     "timestamp": "2026-09-07T09:59:59.888393Z",
+     "offset": 74846208
+    },
+    {
+     "timestamp": "2026-09-07T10:59:55.858393Z",
+     "offset": 75125760
+    },
+    {
+     "timestamp": "2026-09-07T11:59:59.408394Z",
+     "offset": 75406336
+    },
+    {
+     "timestamp": "2026-09-07T12:59:53.588394Z",
+     "offset": 75686400
+    },
+    {
+     "timestamp": "2026-09-07T13:59:55.028394Z",
+     "offset": 75968000
+    },
+    {
+     "timestamp": "2026-09-07T14:59:53.748393Z",
+     "offset": 76248576
+    },
+    {
+     "timestamp": "2026-09-07T15:59:56.968393Z",
+     "offset": 76529664
+    },
+    {
+     "timestamp": "2026-09-07T16:59:58.928393Z",
+     "offset": 76812288
+    },
+    {
+     "timestamp": "2026-09-07T17:59:54.728393Z",
+     "offset": 77093888
+    },
+    {
+     "timestamp": "2026-09-07T18:59:57.778393Z",
+     "offset": 77376512
+    },
+    {
+     "timestamp": "2026-09-07T19:59:53.538394Z",
+     "offset": 77660160
+    },
+    {
+     "timestamp": "2026-09-07T20:59:58.508393Z",
+     "offset": 77944320
+    },
+    {
+     "timestamp": "2026-09-07T21:59:56.968393Z",
+     "offset": 78227456
+    },
+    {
+     "timestamp": "2026-09-07T22:59:54.038393Z",
+     "offset": 78509568
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f96",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:59.969538Z",
+   "edid": "01JEEMH50REKRF9T1S9M960JW2",
+   "source_id": "FDSN:IU_ANMO_40_B_F_1",
+   "publication_version": 2,
+   "byte_offset": 78791680,
+   "byte_count": 859648,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 78791680
+    },
+    {
+     "timestamp": "2026-09-07T00:59:16.769538Z",
+     "offset": 78827520
+    },
+    {
+     "timestamp": "2026-09-07T01:59:21.769538Z",
+     "offset": 78863360
+    },
+    {
+     "timestamp": "2026-09-07T02:59:26.769538Z",
+     "offset": 78899200
+    },
+    {
+     "timestamp": "2026-09-07T03:59:31.769536Z",
+     "offset": 78935040
+    },
+    {
+     "timestamp": "2026-09-07T04:59:36.769538Z",
+     "offset": 78970880
+    },
+    {
+     "timestamp": "2026-09-07T05:59:41.769538Z",
+     "offset": 79006720
+    },
+    {
+     "timestamp": "2026-09-07T06:59:46.769536Z",
+     "offset": 79042560
+    },
+    {
+     "timestamp": "2026-09-07T07:59:51.769536Z",
+     "offset": 79078400
+    },
+    {
+     "timestamp": "2026-09-07T08:59:56.769538Z",
+     "offset": 79114240
+    },
+    {
+     "timestamp": "2026-09-07T09:59:10.069538Z",
+     "offset": 79149568
+    },
+    {
+     "timestamp": "2026-09-07T10:59:15.069538Z",
+     "offset": 79185408
+    },
+    {
+     "timestamp": "2026-09-07T11:59:20.069538Z",
+     "offset": 79221248
+    },
+    {
+     "timestamp": "2026-09-07T12:59:25.069539Z",
+     "offset": 79257088
+    },
+    {
+     "timestamp": "2026-09-07T13:59:30.069539Z",
+     "offset": 79292928
+    },
+    {
+     "timestamp": "2026-09-07T14:59:35.069538Z",
+     "offset": 79328768
+    },
+    {
+     "timestamp": "2026-09-07T15:59:40.069538Z",
+     "offset": 79364608
+    },
+    {
+     "timestamp": "2026-09-07T16:59:45.069539Z",
+     "offset": 79400448
+    },
+    {
+     "timestamp": "2026-09-07T17:59:50.069538Z",
+     "offset": 79436288
+    },
+    {
+     "timestamp": "2026-09-07T18:59:55.069538Z",
+     "offset": 79472128
+    },
+    {
+     "timestamp": "2026-09-07T20:00:00.069539Z",
+     "offset": 79507968
+    },
+    {
+     "timestamp": "2026-09-07T20:59:13.769538Z",
+     "offset": 79543296
+    },
+    {
+     "timestamp": "2026-09-07T21:59:18.769538Z",
+     "offset": 79579136
+    },
+    {
+     "timestamp": "2026-09-07T22:59:23.769538Z",
+     "offset": 79614976
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f97",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:59.969538Z",
+   "edid": "01JEEMH51REKVMVYGHXS7RTF3W",
+   "source_id": "FDSN:IU_ANMO_40_B_F_2",
+   "publication_version": 2,
+   "byte_offset": 79651328,
+   "byte_count": 859136,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 79651328
+    },
+    {
+     "timestamp": "2026-09-07T00:59:12.769538Z",
+     "offset": 79686656
+    },
+    {
+     "timestamp": "2026-09-07T01:59:17.769538Z",
+     "offset": 79722496
+    },
+    {
+     "timestamp": "2026-09-07T02:59:22.769538Z",
+     "offset": 79758336
+    },
+    {
+     "timestamp": "2026-09-07T03:59:27.769536Z",
+     "offset": 79794176
+    },
+    {
+     "timestamp": "2026-09-07T04:59:32.769538Z",
+     "offset": 79830016
+    },
+    {
+     "timestamp": "2026-09-07T05:59:37.769536Z",
+     "offset": 79865856
+    },
+    {
+     "timestamp": "2026-09-07T06:59:42.769538Z",
+     "offset": 79901696
+    },
+    {
+     "timestamp": "2026-09-07T07:59:47.769538Z",
+     "offset": 79937536
+    },
+    {
+     "timestamp": "2026-09-07T08:59:52.769538Z",
+     "offset": 79973376
+    },
+    {
+     "timestamp": "2026-09-07T09:59:57.769538Z",
+     "offset": 80009216
+    },
+    {
+     "timestamp": "2026-09-07T10:59:11.069538Z",
+     "offset": 80044544
+    },
+    {
+     "timestamp": "2026-09-07T11:59:16.069538Z",
+     "offset": 80080384
+    },
+    {
+     "timestamp": "2026-09-07T12:59:21.069538Z",
+     "offset": 80116224
+    },
+    {
+     "timestamp": "2026-09-07T13:59:26.069538Z",
+     "offset": 80152064
+    },
+    {
+     "timestamp": "2026-09-07T14:59:31.069538Z",
+     "offset": 80187904
+    },
+    {
+     "timestamp": "2026-09-07T15:59:36.069538Z",
+     "offset": 80223744
+    },
+    {
+     "timestamp": "2026-09-07T16:59:41.069538Z",
+     "offset": 80259584
+    },
+    {
+     "timestamp": "2026-09-07T17:59:46.069538Z",
+     "offset": 80295424
+    },
+    {
+     "timestamp": "2026-09-07T18:59:51.069538Z",
+     "offset": 80331264
+    },
+    {
+     "timestamp": "2026-09-07T19:59:56.069539Z",
+     "offset": 80367104
+    },
+    {
+     "timestamp": "2026-09-07T20:59:09.769538Z",
+     "offset": 80402432
+    },
+    {
+     "timestamp": "2026-09-07T21:59:14.769538Z",
+     "offset": 80438272
+    },
+    {
+     "timestamp": "2026-09-07T22:59:19.769538Z",
+     "offset": 80474112
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f98",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:59.969538Z",
+   "edid": "01JEEMH52W863CS23DQ51N989M",
+   "source_id": "FDSN:IU_ANMO_40_B_F_Z",
+   "publication_version": 2,
+   "byte_offset": 80510464,
+   "byte_count": 859648,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 80510464
+    },
+    {
+     "timestamp": "2026-09-07T00:59:44.069538Z",
+     "offset": 80546304
+    },
+    {
+     "timestamp": "2026-09-07T01:59:49.069538Z",
+     "offset": 80582144
+    },
+    {
+     "timestamp": "2026-09-07T02:59:54.069538Z",
+     "offset": 80617984
+    },
+    {
+     "timestamp": "2026-09-07T03:59:59.069536Z",
+     "offset": 80653824
+    },
+    {
+     "timestamp": "2026-09-07T04:59:12.769538Z",
+     "offset": 80689152
+    },
+    {
+     "timestamp": "2026-09-07T05:59:17.769538Z",
+     "offset": 80724992
+    },
+    {
+     "timestamp": "2026-09-07T06:59:22.769538Z",
+     "offset": 80760832
+    },
+    {
+     "timestamp": "2026-09-07T07:59:27.769538Z",
+     "offset": 80796672
+    },
+    {
+     "timestamp": "2026-09-07T08:59:32.769538Z",
+     "offset": 80832512
+    },
+    {
+     "timestamp": "2026-09-07T09:59:37.769538Z",
+     "offset": 80868352
+    },
+    {
+     "timestamp": "2026-09-07T10:59:42.769538Z",
+     "offset": 80904192
+    },
+    {
+     "timestamp": "2026-09-07T11:59:47.769538Z",
+     "offset": 80940032
+    },
+    {
+     "timestamp": "2026-09-07T12:59:52.769538Z",
+     "offset": 80975872
+    },
+    {
+     "timestamp": "2026-09-07T13:59:57.769538Z",
+     "offset": 81011712
+    },
+    {
+     "timestamp": "2026-09-07T14:59:11.069538Z",
+     "offset": 81047040
+    },
+    {
+     "timestamp": "2026-09-07T15:59:16.069538Z",
+     "offset": 81082880
+    },
+    {
+     "timestamp": "2026-09-07T16:59:21.069538Z",
+     "offset": 81118720
+    },
+    {
+     "timestamp": "2026-09-07T17:59:26.069538Z",
+     "offset": 81154560
+    },
+    {
+     "timestamp": "2026-09-07T18:59:31.069538Z",
+     "offset": 81190400
+    },
+    {
+     "timestamp": "2026-09-07T19:59:36.069539Z",
+     "offset": 81226240
+    },
+    {
+     "timestamp": "2026-09-07T20:59:41.069538Z",
+     "offset": 81262080
+    },
+    {
+     "timestamp": "2026-09-07T21:59:46.069538Z",
+     "offset": 81297920
+    },
+    {
+     "timestamp": "2026-09-07T22:59:51.069538Z",
+     "offset": 81333760
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f99",
+   "start": "2026-09-07T00:00:00Z",
+   "end": "2026-09-07T23:59:59Z",
+   "edid": "01H46MYJFE3S2SBA0W2REFEF3R",
+   "source_id": "FDSN:IU_ANMO_50_L_D_O",
+   "publication_version": 2,
+   "byte_offset": 81370112,
+   "byte_count": 61440,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00Z",
+     "offset": 81370112
+    },
+    {
+     "timestamp": "2026-09-07T00:58:24Z",
+     "offset": 81372672
+    },
+    {
+     "timestamp": "2026-09-07T01:58:29Z",
+     "offset": 81375232
+    },
+    {
+     "timestamp": "2026-09-07T02:58:34Z",
+     "offset": 81377792
+    },
+    {
+     "timestamp": "2026-09-07T03:58:39Z",
+     "offset": 81380352
+    },
+    {
+     "timestamp": "2026-09-07T04:58:44Z",
+     "offset": 81382912
+    },
+    {
+     "timestamp": "2026-09-07T05:58:49Z",
+     "offset": 81385472
+    },
+    {
+     "timestamp": "2026-09-07T06:58:54Z",
+     "offset": 81388032
+    },
+    {
+     "timestamp": "2026-09-07T07:58:59Z",
+     "offset": 81390592
+    },
+    {
+     "timestamp": "2026-09-07T08:59:04.000001Z",
+     "offset": 81393152
+    },
+    {
+     "timestamp": "2026-09-07T09:59:09Z",
+     "offset": 81395712
+    },
+    {
+     "timestamp": "2026-09-07T10:59:14Z",
+     "offset": 81398272
+    },
+    {
+     "timestamp": "2026-09-07T11:59:19Z",
+     "offset": 81400832
+    },
+    {
+     "timestamp": "2026-09-07T12:59:24.000001Z",
+     "offset": 81403392
+    },
+    {
+     "timestamp": "2026-09-07T13:59:28.999998Z",
+     "offset": 81405952
+    },
+    {
+     "timestamp": "2026-09-07T14:59:34Z",
+     "offset": 81408512
+    },
+    {
+     "timestamp": "2026-09-07T15:59:39Z",
+     "offset": 81411072
+    },
+    {
+     "timestamp": "2026-09-07T16:59:44Z",
+     "offset": 81413632
+    },
+    {
+     "timestamp": "2026-09-07T17:59:49Z",
+     "offset": 81416192
+    },
+    {
+     "timestamp": "2026-09-07T18:59:54Z",
+     "offset": 81418752
+    },
+    {
+     "timestamp": "2026-09-07T19:59:59Z",
+     "offset": 81421312
+    },
+    {
+     "timestamp": "2026-09-07T20:48:03Z",
+     "offset": 81423360
+    },
+    {
+     "timestamp": "2026-09-07T21:48:08Z",
+     "offset": 81425920
+    },
+    {
+     "timestamp": "2026-09-07T22:48:13Z",
+     "offset": 81428480
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f9a",
+   "start": "2026-09-07T00:00:00Z",
+   "end": "2026-09-07T23:59:59Z",
+   "edid": "01H46MXMCBZ64RM3PM1N8KSZQA",
+   "source_id": "FDSN:IU_ANMO_50_L_I_O",
+   "publication_version": 2,
+   "byte_offset": 81431552,
+   "byte_count": 61952,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00Z",
+     "offset": 81431552
+    },
+    {
+     "timestamp": "2026-09-07T00:50:37Z",
+     "offset": 81434112
+    },
+    {
+     "timestamp": "2026-09-07T01:50:42Z",
+     "offset": 81436672
+    },
+    {
+     "timestamp": "2026-09-07T02:50:47Z",
+     "offset": 81439232
+    },
+    {
+     "timestamp": "2026-09-07T03:50:52Z",
+     "offset": 81441792
+    },
+    {
+     "timestamp": "2026-09-07T04:50:57Z",
+     "offset": 81444352
+    },
+    {
+     "timestamp": "2026-09-07T05:51:02Z",
+     "offset": 81446912
+    },
+    {
+     "timestamp": "2026-09-07T06:51:06.999998Z",
+     "offset": 81449472
+    },
+    {
+     "timestamp": "2026-09-07T07:51:12Z",
+     "offset": 81452032
+    },
+    {
+     "timestamp": "2026-09-07T08:51:17Z",
+     "offset": 81454592
+    },
+    {
+     "timestamp": "2026-09-07T09:51:22Z",
+     "offset": 81457152
+    },
+    {
+     "timestamp": "2026-09-07T10:51:27Z",
+     "offset": 81459712
+    },
+    {
+     "timestamp": "2026-09-07T11:51:32.000001Z",
+     "offset": 81462272
+    },
+    {
+     "timestamp": "2026-09-07T12:51:37Z",
+     "offset": 81464832
+    },
+    {
+     "timestamp": "2026-09-07T13:51:42Z",
+     "offset": 81467392
+    },
+    {
+     "timestamp": "2026-09-07T14:51:47Z",
+     "offset": 81469952
+    },
+    {
+     "timestamp": "2026-09-07T15:51:52Z",
+     "offset": 81472512
+    },
+    {
+     "timestamp": "2026-09-07T16:51:57Z",
+     "offset": 81475072
+    },
+    {
+     "timestamp": "2026-09-07T17:52:02Z",
+     "offset": 81477632
+    },
+    {
+     "timestamp": "2026-09-07T18:52:07Z",
+     "offset": 81480192
+    },
+    {
+     "timestamp": "2026-09-07T19:52:12Z",
+     "offset": 81482752
+    },
+    {
+     "timestamp": "2026-09-07T20:52:17Z",
+     "offset": 81485312
+    },
+    {
+     "timestamp": "2026-09-07T21:52:22Z",
+     "offset": 81487872
+    },
+    {
+     "timestamp": "2026-09-07T22:52:27Z",
+     "offset": 81490432
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f9b",
+   "start": "2026-09-07T00:00:00Z",
+   "end": "2026-09-07T23:59:59Z",
+   "edid": "01H46MY7C3BB0QD6ZHHYKFFDDA",
+   "source_id": "FDSN:IU_ANMO_50_L_K_O",
+   "publication_version": 2,
+   "byte_offset": 81493504,
+   "byte_count": 61440,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00Z",
+     "offset": 81493504
+    },
+    {
+     "timestamp": "2026-09-07T00:58:23Z",
+     "offset": 81496064
+    },
+    {
+     "timestamp": "2026-09-07T01:58:27.999998Z",
+     "offset": 81498624
+    },
+    {
+     "timestamp": "2026-09-07T02:58:33Z",
+     "offset": 81501184
+    },
+    {
+     "timestamp": "2026-09-07T03:58:38Z",
+     "offset": 81503744
+    },
+    {
+     "timestamp": "2026-09-07T04:58:42.999998Z",
+     "offset": 81506304
+    },
+    {
+     "timestamp": "2026-09-07T05:58:48Z",
+     "offset": 81508864
+    },
+    {
+     "timestamp": "2026-09-07T06:58:52.999998Z",
+     "offset": 81511424
+    },
+    {
+     "timestamp": "2026-09-07T07:58:58Z",
+     "offset": 81513984
+    },
+    {
+     "timestamp": "2026-09-07T08:59:03Z",
+     "offset": 81516544
+    },
+    {
+     "timestamp": "2026-09-07T09:59:08Z",
+     "offset": 81519104
+    },
+    {
+     "timestamp": "2026-09-07T10:59:13Z",
+     "offset": 81521664
+    },
+    {
+     "timestamp": "2026-09-07T11:59:18Z",
+     "offset": 81524224
+    },
+    {
+     "timestamp": "2026-09-07T12:59:23Z",
+     "offset": 81526784
+    },
+    {
+     "timestamp": "2026-09-07T13:59:28Z",
+     "offset": 81529344
+    },
+    {
+     "timestamp": "2026-09-07T14:59:33Z",
+     "offset": 81531904
+    },
+    {
+     "timestamp": "2026-09-07T15:59:38Z",
+     "offset": 81534464
+    },
+    {
+     "timestamp": "2026-09-07T16:59:43Z",
+     "offset": 81537024
+    },
+    {
+     "timestamp": "2026-09-07T17:59:48Z",
+     "offset": 81539584
+    },
+    {
+     "timestamp": "2026-09-07T18:59:53Z",
+     "offset": 81542144
+    },
+    {
+     "timestamp": "2026-09-07T19:59:58Z",
+     "offset": 81544704
+    },
+    {
+     "timestamp": "2026-09-07T20:48:02Z",
+     "offset": 81546752
+    },
+    {
+     "timestamp": "2026-09-07T21:48:07Z",
+     "offset": 81549312
+    },
+    {
+     "timestamp": "2026-09-07T22:48:12Z",
+     "offset": 81551872
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f9c",
+   "start": "2026-09-07T00:00:00Z",
+   "end": "2026-09-07T23:59:59.999998Z",
+   "edid": "01H46MWR0Q1XH977GPHXTW9RDR",
+   "source_id": "FDSN:IU_ANMO_50_L_R_H",
+   "publication_version": 2,
+   "byte_offset": 81554944,
+   "byte_count": 61440,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00Z",
+     "offset": 81554944
+    },
+    {
+     "timestamp": "2026-09-07T00:58:26.000001Z",
+     "offset": 81557504
+    },
+    {
+     "timestamp": "2026-09-07T01:58:31Z",
+     "offset": 81560064
+    },
+    {
+     "timestamp": "2026-09-07T02:58:36Z",
+     "offset": 81562624
+    },
+    {
+     "timestamp": "2026-09-07T03:58:41Z",
+     "offset": 81565184
+    },
+    {
+     "timestamp": "2026-09-07T04:58:46Z",
+     "offset": 81567744
+    },
+    {
+     "timestamp": "2026-09-07T05:58:51Z",
+     "offset": 81570304
+    },
+    {
+     "timestamp": "2026-09-07T06:58:55.999998Z",
+     "offset": 81572864
+    },
+    {
+     "timestamp": "2026-09-07T07:59:01Z",
+     "offset": 81575424
+    },
+    {
+     "timestamp": "2026-09-07T08:59:06Z",
+     "offset": 81577984
+    },
+    {
+     "timestamp": "2026-09-07T09:59:11Z",
+     "offset": 81580544
+    },
+    {
+     "timestamp": "2026-09-07T10:59:16Z",
+     "offset": 81583104
+    },
+    {
+     "timestamp": "2026-09-07T11:59:21Z",
+     "offset": 81585664
+    },
+    {
+     "timestamp": "2026-09-07T12:59:26.000001Z",
+     "offset": 81588224
+    },
+    {
+     "timestamp": "2026-09-07T13:59:31Z",
+     "offset": 81590784
+    },
+    {
+     "timestamp": "2026-09-07T14:59:36Z",
+     "offset": 81593344
+    },
+    {
+     "timestamp": "2026-09-07T15:59:41Z",
+     "offset": 81595904
+    },
+    {
+     "timestamp": "2026-09-07T16:59:46Z",
+     "offset": 81598464
+    },
+    {
+     "timestamp": "2026-09-07T17:59:51.000001Z",
+     "offset": 81601024
+    },
+    {
+     "timestamp": "2026-09-07T18:59:56Z",
+     "offset": 81603584
+    },
+    {
+     "timestamp": "2026-09-07T20:00:01.000001Z",
+     "offset": 81606144
+    },
+    {
+     "timestamp": "2026-09-07T20:48:05Z",
+     "offset": 81608192
+    },
+    {
+     "timestamp": "2026-09-07T21:48:10Z",
+     "offset": 81610752
+    },
+    {
+     "timestamp": "2026-09-07T22:48:15Z",
+     "offset": 81613312
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f9d",
+   "start": "2026-09-07T00:00:00Z",
+   "end": "2026-09-07T23:59:59Z",
+   "edid": "01H46MXRXYMN7MHY87CSQMQDNW",
+   "source_id": "FDSN:IU_ANMO_50_L_R_I",
+   "publication_version": 2,
+   "byte_offset": 81616384,
+   "byte_count": 61952,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00Z",
+     "offset": 81616384
+    },
+    {
+     "timestamp": "2026-09-07T00:54:32Z",
+     "offset": 81618944
+    },
+    {
+     "timestamp": "2026-09-07T01:54:37Z",
+     "offset": 81621504
+    },
+    {
+     "timestamp": "2026-09-07T02:54:42Z",
+     "offset": 81624064
+    },
+    {
+     "timestamp": "2026-09-07T03:54:47Z",
+     "offset": 81626624
+    },
+    {
+     "timestamp": "2026-09-07T04:54:52Z",
+     "offset": 81629184
+    },
+    {
+     "timestamp": "2026-09-07T05:54:57Z",
+     "offset": 81631744
+    },
+    {
+     "timestamp": "2026-09-07T06:55:02Z",
+     "offset": 81634304
+    },
+    {
+     "timestamp": "2026-09-07T07:55:07Z",
+     "offset": 81636864
+    },
+    {
+     "timestamp": "2026-09-07T08:55:12.000001Z",
+     "offset": 81639424
+    },
+    {
+     "timestamp": "2026-09-07T09:55:17Z",
+     "offset": 81641984
+    },
+    {
+     "timestamp": "2026-09-07T10:55:22Z",
+     "offset": 81644544
+    },
+    {
+     "timestamp": "2026-09-07T11:55:27.000001Z",
+     "offset": 81647104
+    },
+    {
+     "timestamp": "2026-09-07T12:55:32Z",
+     "offset": 81649664
+    },
+    {
+     "timestamp": "2026-09-07T13:55:37Z",
+     "offset": 81652224
+    },
+    {
+     "timestamp": "2026-09-07T14:55:42Z",
+     "offset": 81654784
+    },
+    {
+     "timestamp": "2026-09-07T15:55:47Z",
+     "offset": 81657344
+    },
+    {
+     "timestamp": "2026-09-07T16:55:52Z",
+     "offset": 81659904
+    },
+    {
+     "timestamp": "2026-09-07T17:55:57Z",
+     "offset": 81662464
+    },
+    {
+     "timestamp": "2026-09-07T18:56:02Z",
+     "offset": 81665024
+    },
+    {
+     "timestamp": "2026-09-07T19:56:07Z",
+     "offset": 81667584
+    },
+    {
+     "timestamp": "2026-09-07T20:56:12.000001Z",
+     "offset": 81670144
+    },
+    {
+     "timestamp": "2026-09-07T21:56:17Z",
+     "offset": 81672704
+    },
+    {
+     "timestamp": "2026-09-07T22:56:22Z",
+     "offset": 81675264
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f9e",
+   "start": "2026-09-07T00:00:00Z",
+   "end": "2026-09-07T23:59:59Z",
+   "edid": "01H46MX128H0TSJTYK4DCABR6P",
+   "source_id": "FDSN:IU_ANMO_50_L_W_D",
+   "publication_version": 2,
+   "byte_offset": 81678336,
+   "byte_count": 86528,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00Z",
+     "offset": 81678336
+    },
+    {
+     "timestamp": "2026-09-07T00:57:26Z",
+     "offset": 81682432
+    },
+    {
+     "timestamp": "2026-09-07T01:54:47.999998Z",
+     "offset": 81686016
+    },
+    {
+     "timestamp": "2026-09-07T02:57:45Z",
+     "offset": 81689600
+    },
+    {
+     "timestamp": "2026-09-07T03:57:53Z",
+     "offset": 81693184
+    },
+    {
+     "timestamp": "2026-09-07T04:54:56Z",
+     "offset": 81696768
+    },
+    {
+     "timestamp": "2026-09-07T05:59:43Z",
+     "offset": 81700352
+    },
+    {
+     "timestamp": "2026-09-07T06:55:55Z",
+     "offset": 81703424
+    },
+    {
+     "timestamp": "2026-09-07T07:57:32Z",
+     "offset": 81707008
+    },
+    {
+     "timestamp": "2026-09-07T08:53:35Z",
+     "offset": 81710080
+    },
+    {
+     "timestamp": "2026-09-07T09:58:51Z",
+     "offset": 81713664
+    },
+    {
+     "timestamp": "2026-09-07T11:00:00Z",
+     "offset": 81716736
+    },
+    {
+     "timestamp": "2026-09-07T11:51:03.000001Z",
+     "offset": 81719296
+    },
+    {
+     "timestamp": "2026-09-07T12:51:31.000001Z",
+     "offset": 81722368
+    },
+    {
+     "timestamp": "2026-09-07T13:52:54Z",
+     "offset": 81725952
+    },
+    {
+     "timestamp": "2026-09-07T14:58:15Z",
+     "offset": 81730048
+    },
+    {
+     "timestamp": "2026-09-07T15:54:34Z",
+     "offset": 81733632
+    },
+    {
+     "timestamp": "2026-09-07T16:59:52Z",
+     "offset": 81737728
+    },
+    {
+     "timestamp": "2026-09-07T17:56:27.000001Z",
+     "offset": 81741312
+    },
+    {
+     "timestamp": "2026-09-07T18:59:50Z",
+     "offset": 81745408
+    },
+    {
+     "timestamp": "2026-09-07T19:56:00Z",
+     "offset": 81748992
+    },
+    {
+     "timestamp": "2026-09-07T20:59:51Z",
+     "offset": 81753088
+    },
+    {
+     "timestamp": "2026-09-07T21:55:54Z",
+     "offset": 81756672
+    },
+    {
+     "timestamp": "2026-09-07T22:58:25Z",
+     "offset": 81760768
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f9f",
+   "start": "2026-09-07T00:00:00Z",
+   "end": "2026-09-07T23:59:59Z",
+   "edid": "01H46MYRPH098FJFS6JMVG02P2",
+   "source_id": "FDSN:IU_ANMO_50_L_W_S",
+   "publication_version": 2,
+   "byte_offset": 81764864,
+   "byte_count": 64512,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00Z",
+     "offset": 81764864
+    },
+    {
+     "timestamp": "2026-09-07T00:59:31.000001Z",
+     "offset": 81767936
+    },
+    {
+     "timestamp": "2026-09-07T01:55:21Z",
+     "offset": 81770496
+    },
+    {
+     "timestamp": "2026-09-07T02:57:59Z",
+     "offset": 81773568
+    },
+    {
+     "timestamp": "2026-09-07T03:50:09Z",
+     "offset": 81776128
+    },
+    {
+     "timestamp": "2026-09-07T04:59:06.999998Z",
+     "offset": 81779200
+    },
+    {
+     "timestamp": "2026-09-07T05:58:39Z",
+     "offset": 81781760
+    },
+    {
+     "timestamp": "2026-09-07T06:58:22Z",
+     "offset": 81784320
+    },
+    {
+     "timestamp": "2026-09-07T07:58:27Z",
+     "offset": 81786880
+    },
+    {
+     "timestamp": "2026-09-07T08:58:32Z",
+     "offset": 81789440
+    },
+    {
+     "timestamp": "2026-09-07T09:58:35Z",
+     "offset": 81792000
+    },
+    {
+     "timestamp": "2026-09-07T10:58:40Z",
+     "offset": 81794560
+    },
+    {
+     "timestamp": "2026-09-07T11:58:44.000001Z",
+     "offset": 81797120
+    },
+    {
+     "timestamp": "2026-09-07T12:58:48Z",
+     "offset": 81799680
+    },
+    {
+     "timestamp": "2026-09-07T13:58:47Z",
+     "offset": 81802240
+    },
+    {
+     "timestamp": "2026-09-07T14:57:45Z",
+     "offset": 81804800
+    },
+    {
+     "timestamp": "2026-09-07T15:55:49Z",
+     "offset": 81807360
+    },
+    {
+     "timestamp": "2026-09-07T16:51:18Z",
+     "offset": 81809920
+    },
+    {
+     "timestamp": "2026-09-07T17:59:02.000001Z",
+     "offset": 81812992
+    },
+    {
+     "timestamp": "2026-09-07T18:55:06Z",
+     "offset": 81815552
+    },
+    {
+     "timestamp": "2026-09-07T19:50:55Z",
+     "offset": 81818112
+    },
+    {
+     "timestamp": "2026-09-07T20:58:27Z",
+     "offset": 81821184
+    },
+    {
+     "timestamp": "2026-09-07T21:55:08Z",
+     "offset": 81823744
+    },
+    {
+     "timestamp": "2026-09-07T22:52:42Z",
+     "offset": 81826304
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f79",
+   "start": "2026-09-07T00:00:00.019536Z",
+   "end": "2026-09-07T23:59:59.994538Z",
+   "edid": "01H46MWDC1V2A074M8M306CE61",
+   "source_id": "FDSN:IU_ANMO_00_B_H_1",
+   "publication_version": 2,
+   "byte_offset": 0,
+   "byte_count": 2988544,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.019536Z",
+     "offset": 0
+    },
+    {
+     "timestamp": "2026-09-07T00:59:58.744538Z",
+     "offset": 128000
+    },
+    {
+     "timestamp": "2026-09-07T01:59:45.594538Z",
+     "offset": 257024
+    },
+    {
+     "timestamp": "2026-09-07T02:59:50.744538Z",
+     "offset": 384000
+    },
+    {
+     "timestamp": "2026-09-07T03:59:59.244538Z",
+     "offset": 509952
+    },
+    {
+     "timestamp": "2026-09-07T04:59:46.744538Z",
+     "offset": 635392
+    },
+    {
+     "timestamp": "2026-09-07T05:59:54.769538Z",
+     "offset": 759808
+    },
+    {
+     "timestamp": "2026-09-07T06:59:46.094538Z",
+     "offset": 883200
+    },
+    {
+     "timestamp": "2026-09-07T07:59:54.844538Z",
+     "offset": 1007104
+    },
+    {
+     "timestamp": "2026-09-07T08:59:48.494538Z",
+     "offset": 1129472
+    },
+    {
+     "timestamp": "2026-09-07T09:59:50.344536Z",
+     "offset": 1252864
+    },
+    {
+     "timestamp": "2026-09-07T10:59:48.944538Z",
+     "offset": 1374720
+    },
+    {
+     "timestamp": "2026-09-07T11:59:59.744538Z",
+     "offset": 1497088
+    },
+    {
+     "timestamp": "2026-09-07T12:59:46.219539Z",
+     "offset": 1619456
+    },
+    {
+     "timestamp": "2026-09-07T13:59:53.019539Z",
+     "offset": 1745408
+    },
+    {
+     "timestamp": "2026-09-07T14:59:55.919538Z",
+     "offset": 1870848
+    },
+    {
+     "timestamp": "2026-09-07T15:59:59.719538Z",
+     "offset": 1995264
+    },
+    {
+     "timestamp": "2026-09-07T16:59:45.119538Z",
+     "offset": 2119168
+    },
+    {
+     "timestamp": "2026-09-07T17:59:57.194538Z",
+     "offset": 2244096
+    },
+    {
+     "timestamp": "2026-09-07T18:59:51.919538Z",
+     "offset": 2368512
+    },
+    {
+     "timestamp": "2026-09-07T19:59:52.544538Z",
+     "offset": 2492928
+    },
+    {
+     "timestamp": "2026-09-07T20:59:50.544538Z",
+     "offset": 2617856
+    },
+    {
+     "timestamp": "2026-09-07T21:59:50.544538Z",
+     "offset": 2741248
+    },
+    {
+     "timestamp": "2026-09-07T22:59:50.994538Z",
+     "offset": 2865152
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f7f",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:50.069538Z",
+   "edid": "01H46MXPYDWKR33P71EZRC2GBR",
+   "source_id": "FDSN:IU_ANMO_00_V_H_1",
+   "publication_version": 2,
+   "byte_offset": 9621504,
+   "byte_count": 7168,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 9621504
+    },
+    {
+     "timestamp": "2026-09-07T01:23:30.069538Z",
+     "offset": 9622016
+    },
+    {
+     "timestamp": "2026-09-07T02:58:00.069538Z",
+     "offset": 9622528
+    },
+    {
+     "timestamp": "2026-09-07T04:48:50.069538Z",
+     "offset": 9623040
+    },
+    {
+     "timestamp": "2026-09-07T06:34:40.069539Z",
+     "offset": 9623552
+    },
+    {
+     "timestamp": "2026-09-07T08:17:50.069538Z",
+     "offset": 9624064
+    },
+    {
+     "timestamp": "2026-09-07T10:10:50.069538Z",
+     "offset": 9624576
+    },
+    {
+     "timestamp": "2026-09-07T12:04:40.069538Z",
+     "offset": 9625088
+    },
+    {
+     "timestamp": "2026-09-07T13:55:40.069539Z",
+     "offset": 9625600
+    },
+    {
+     "timestamp": "2026-09-07T15:47:00.069538Z",
+     "offset": 9626112
+    },
+    {
+     "timestamp": "2026-09-07T17:36:30.069538Z",
+     "offset": 9626624
+    },
+    {
+     "timestamp": "2026-09-07T19:21:40.069538Z",
+     "offset": 9627136
+    },
+    {
+     "timestamp": "2026-09-07T21:13:00.069538Z",
+     "offset": 9627648
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  },
+  {
+   "_id": "6a9f7c987c5b414d923d2f80",
+   "start": "2026-09-07T00:00:00.069538Z",
+   "end": "2026-09-07T23:59:50.069538Z",
+   "edid": "01H46MXM9JPKGSN8HP6JJ242SB",
+   "source_id": "FDSN:IU_ANMO_00_V_H_2",
+   "publication_version": 2,
+   "byte_offset": 9628672,
+   "byte_count": 7680,
+   "time_ordered_records": true,
+   "ts_time_byteoffset": [
+    {
+     "timestamp": "2026-09-07T00:00:00.069538Z",
+     "offset": 9628672
+    },
+    {
+     "timestamp": "2026-09-07T00:05:30.069536Z",
+     "offset": 9629184
+    },
+    {
+     "timestamp": "2026-09-07T01:47:20.069538Z",
+     "offset": 9629696
+    },
+    {
+     "timestamp": "2026-09-07T03:27:50.069538Z",
+     "offset": 9630208
+    },
+    {
+     "timestamp": "2026-09-07T05:15:20.069538Z",
+     "offset": 9630720
+    },
+    {
+     "timestamp": "2026-09-07T06:56:40.069538Z",
+     "offset": 9631232
+    },
+    {
+     "timestamp": "2026-09-07T08:40:40.069538Z",
+     "offset": 9631744
+    },
+    {
+     "timestamp": "2026-09-07T10:31:40.069538Z",
+     "offset": 9632256
+    },
+    {
+     "timestamp": "2026-09-07T12:24:40.069538Z",
+     "offset": 9632768
+    },
+    {
+     "timestamp": "2026-09-07T14:14:10.069538Z",
+     "offset": 9633280
+    },
+    {
+     "timestamp": "2026-09-07T16:01:50.069539Z",
+     "offset": 9633792
+    },
+    {
+     "timestamp": "2026-09-07T17:49:40.069536Z",
+     "offset": 9634304
+    },
+    {
+     "timestamp": "2026-09-07T19:35:10.069538Z",
+     "offset": 9634816
+    },
+    {
+     "timestamp": "2026-09-07T21:24:40.069538Z",
+     "offset": 9635328
+    }
+   ],
+   "discontinuity_count": 0,
+   "path": "s3://repository-prod-us-east-2-035e3gc5kiwt/miniseed/IU/2026/250/ANMO.IU.2026.250",
+   "object_version_id": "D_WlTakEi5hNkQRKxAvmYtrALP6_8Ono",
+   "is_latest": true,
+   "access_class": "external",
+   "path_modtime": "2026-09-08T03:08:21Z",
+   "path_indextime": "2026-09-08T03:10:12Z",
+   "preferred_replica": {
+    "bucket": "earthscope-geophysical-data",
+    "key": "miniseed/IU/2026/250/ANMO.IU.2026.250",
+    "version_id": "N5ksPtPeE39b79SmMPxhkf5c5mvpLC5n",
+    "etag": "846c81fd3f584d8477f24f90a64d818e"
+   }
+  }
+ ]
+}

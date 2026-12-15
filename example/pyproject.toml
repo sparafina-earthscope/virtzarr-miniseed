@@ -1,0 +1,30 @@
+[project]
+name = "earthscope-virtual-example"
+version = "0.2.0"
+description = "Live notebook examples for the earthscope-virtual library"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "dask>=2026.8.0",
+    "dask-labextension>=7.0.0",
+    # zarr-datafusion-search's table provider is ABI-bound to the DataFusion it was built with.
+    "datafusion>=53.0,<54",
+    "datashader>=0.19.0",
+    "distributed>=2026.8.0",
+    "earthscope-virtual",
+    # Only open_data.ipynb builds a repository; reading needs earthscope-virtual alone.
+    "earthscope-virtual-build",
+    "hvplot>=0.12.2",
+    "icechunk>=2.3.1",
+    "jupyterlab>=4.4.0",
+    "matplotlib>=3.9.0",
+    "nbconvert>=7.16.0",
+    "scipy>=1.17.1",
+    "zarr-datafusion-search>=0.1.2",
+    "matplotlib>=3.11.2",
+    "frisky[dask]>=0.7.2",
+]
+
+[tool.uv.sources]
+earthscope-virtual = { path = "../packages/earthscope-virtual", editable = true }
+earthscope-virtual-build = { path = "../packages/earthscope-virtual-build", editable = true }
